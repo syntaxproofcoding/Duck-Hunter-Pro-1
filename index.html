@@ -402,6 +402,19 @@
   .orow:first-child { margin-top: 0; }
   .orow b { font-variant-numeric: tabular-nums; } .orow .bar { grid-column: 1 / -1; height: 6px; } .orow .bar i { background: var(--chart); }
   .emptyNote { color: var(--muted); font-size: .88rem; margin: 0; }
+  /* ---------- Workshop ---------- */
+  .wsPrev { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0 6px; }
+  .wsPrev figure { margin: 0; text-align: center; }
+  .wsPrev figcaption { font-size: .74rem; color: var(--muted); margin-top: 4px; }
+  .wsPrev .art, .wsPrev svg { width: 100%; aspect-ratio: 1; display: block; border-radius: 12px; border: 2px solid var(--line); image-rendering: pixelated; object-fit: contain;
+    background: repeating-conic-gradient(#2a3242 0 25%, #222a38 0 50%) 0 0 / 16px 16px; }
+  .wsChk { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: .9rem; color: var(--muted); margin-top: 6px; }
+  .wsChk input { width: 20px; height: 20px; accent-color: var(--amber); }
+  .wsItem { display: grid; grid-template-columns: 48px 1fr auto; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+  .wsItem:first-child { margin-top: 12px; }
+  .wsItem img { width: 48px; height: 48px; image-rendering: pixelated; border-radius: 8px; border: 1.5px solid var(--line); background: var(--well); object-fit: contain; }
+  .wsItem b { display: block; font-size: .9rem; } .wsItem span { font-size: .76rem; color: var(--muted); }
+  .wsItem button { min-height: 40px; padding: 0 12px; font-size: .82rem; color: var(--danger); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   @media (prefers-reduced-motion: reduce) { button:active { transform: none; } .sheet { animation: none; } }
 </style>
@@ -545,6 +558,31 @@
     </div>
   </div>
   <div class="stats" id="shop" style="margin-top:12px"></div>
+
+  <div class="panel wsPanel" id="ws" style="margin-top:12px">
+    <h3>Workshop: your own art</h3>
+    <p class="fine" style="margin:0 0 10px" id="wsIntro"></p>
+    <div class="row" style="margin-top:0">
+      <button id="wsTpl" type="button">Download template</button>
+      <button id="wsImport" type="button" class="primary">Import art</button>
+    </div>
+    <input id="wsFile" type="file" accept="image/png,image/*" hidden>
+    <div id="wsEdit" hidden>
+      <div class="wsPrev" id="wsPrev"></div>
+      <p class="fine" id="wsInfo"></p>
+      <label class="lbl" for="wsWhat">What is it?</label>
+      <select id="wsWhat" class="text"></select>
+      <div id="wsNewFields" hidden>
+        <label class="lbl" for="wsName">Item name</label>
+        <input id="wsName" class="text" maxlength="28" autocomplete="off" placeholder="Viking Helmet">
+        <label class="lbl" for="wsPrice">Price in Bread</label>
+        <input id="wsPrice" class="text" type="number" inputmode="numeric" min="0" max="99999" value="0">
+      </div>
+      <label class="wsChk"><input type="checkbox" id="wsBg"> Remove the background color</label>
+      <div class="row"><button id="wsCancel" type="button" class="ghost">Cancel</button><button id="wsSave" type="button" class="primary">Save</button></div>
+    </div>
+    <div id="wsList"></div>
+  </div>
 </section>
 
 <!-- Stats -->
@@ -1170,7 +1208,7 @@ const Avatar = (() => {
   ];
   const BY_ID = Object.fromEntries(ITEMS.map(i => [i.id, i]));
   const DEFAULTS = { "duck.color": "d-classic", "agent.outfit": "a-tee", "hq.stage": "h-table", "extra.accent": "x-amber" };
-  const SLOT_NAMES = { color: "Feathers", hat: "Hats", eyes: "Eyewear", neck: "Neckwear", outfit: "Outfits", head: "Headgear",
+  const SLOT_NAMES = { decor: "Your decor", color: "Feathers", hat: "Hats", eyes: "Eyewear", neck: "Neckwear", outfit: "Outfits", head: "Headgear",
                        stage: "Headquarters", plant: "Decor", trophy: "Decor", neon: "Decor", accent: "App accent color", flock: "Duck View", freeze: "Streak protection" };
 
   const SKINS = ["#f6d7c3", "#eac0a0", "#d39c74", "#a86b45", "#7a4a2c", "#4d2e1c"];
@@ -1182,36 +1220,61 @@ const Avatar = (() => {
   const BASE = { K: "#1f1a24", w: "#ffffff", E: "#1f1a24", P: "#ff7a9a", O: "#ff9a3c", o: "#d9631e", F: "#ff9a3c", f: "#d9631e", R: "#e53b3b", r: "#a91f2c",
     B: "#3b82f6", b: "#1d4ed8", V: "#8b5cf6", v: "#6d28d9", N: "#22c55e", n: "#15803d", Z: "#ffcc33", z: "#c98a00", X: "#22222b", x: "#4b5563",
     M: "#9aa4b2", m: "#d5dbe3", C: "#6ec6ff", c: "#a8dcff", U: "#cfeeff", u: "#ffffff", W: "#b07a4f", H: "#7b4f2c", h: "#f2e2c4", D: "#1e2a5a", d: "#141c3d", I: "#ff4fa3" };
+  SPR.duck_bg = SPR.bg; SPR.agent_bg = SPR.bg;     // separate names so each avatar's background can be redrawn on its own
   const DUCK = { "d-classic": ["#ffd84a", "#e8a817", "#fff1a6"], "d-white": ["#f6f7f9", "#c3c9d4", "#ffffff"],
     "d-mallard": ["#b18f6c", "#7d6047", "#d1b597", ["#2fa36b", "#176840", "#5fd394"]], "d-midnight": ["#4a4e63", "#2a2c38", "#6b7090"],
     "d-golden": ["#ffc933", "#d18c00", "#fff0a3"] };
   const tone = (hex, f) => "#" + [1, 3, 5].map(i => Math.max(0, Math.min(255, Math.round(parseInt(hex.slice(i, i + 2), 16) * f))).toString(16).padStart(2, "0")).join("");
 
-  // Stack layers into one 32x32 grid, then draw each row as merged runs (crisp, tiny SVG)
+  // ---------- Your own art (32x32 PNGs from the Workshop), layered in place of built-in sprites ----------
+  let ART = { replace: {}, base: {} };
+  const CUSTOM_IDS = new Set();
+  function setCustom(list, urls) {
+    for (let i = ITEMS.length - 1; i >= 0; i--) if (CUSTOM_IDS.has(ITEMS[i].id)) { delete BY_ID[ITEMS[i].id]; ITEMS.splice(i, 1); }
+    CUSTOM_IDS.clear(); ART = { replace: {}, base: {} };
+    (list || []).forEach(c => {
+      const url = urls[c.id]; if (!url) return;
+      if (c.kind === "base") { ART.base[c.av] = url; return; }
+      if (c.kind === "layer") { ART.replace[c.target] = url; return; }
+      if (c.kind === "new") { const it = { id: c.id, av: c.av, slot: c.slot, name: c.name || "My item", price: Math.max(0, c.price | 0), custom: true }; ITEMS.push(it); BY_ID[it.id] = it; CUSTOM_IDS.add(it.id); }
+      ART.replace[c.kind === "new" ? c.id : c.target] = url;
+    });
+  }
+  const artFor = id => ART.replace[id];
+
+  // Stack layers: built-in sprites become crisp 32x32 runs, your art goes in as full-size images in the same frame
   function compose(names, pal, attrs) {
-    const grid = Array.from({ length: 32 }, () => new Array(32).fill(null));
+    let out = "", grid = null;
+    const flush = () => {
+      if (!grid) return;
+      grid.forEach((row, y) => {
+        let x = 0;
+        while (x < 32) {
+          const c = row[x];
+          if (!c) { x++; continue; }
+          let x2 = x; while (x2 + 1 < 32 && row[x2 + 1] === c) x2++;
+          out += `<rect x="${x}" y="${y}" width="${x2 - x + 1}" height="1" fill="${c}"/>`;
+          x = x2 + 1;
+        }
+      });
+      grid = null;
+    };
     names.forEach(n => {
+      const img = typeof n === "object" ? n.img : ART.replace[n];
+      if (img) { flush(); out += `<image href="${img}" x="0" y="0" width="32" height="32" preserveAspectRatio="none" style="image-rendering:pixelated"/>`; return; }
       const rows = SPR[n]; if (!rows) return;
+      grid = grid || Array.from({ length: 32 }, () => new Array(32).fill(null));
       rows.forEach((row, y) => { for (let x = 0; x < row.length; x++) { const ch = row[x]; if (ch !== ".") grid[y][x] = pal[ch] || "#f0f"; } });
     });
-    let out = "";
-    grid.forEach((row, y) => {
-      let x = 0;
-      while (x < 32) {
-        const c = row[x];
-        if (!c) { x++; continue; }
-        let x2 = x; while (x2 + 1 < 32 && row[x2 + 1] === c) x2++;
-        out += `<rect x="${x}" y="${y}" width="${x2 - x + 1}" height="1" fill="${c}"/>`;
-        x = x2 + 1;
-      }
-    });
+    flush();
     return `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" ${attrs || ""}>${out}</svg>`;
   }
   function duck(eq, attrs) {
     const c = DUCK[eq["duck.color"]] || DUCK["d-classic"], hd = c[3] || c;
     const pal = { ...BASE, Y: c[0], S: c[1], L: c[2], G: hd[0], g: hd[1], j: hd[2] };
-    const L = ["bg", "duck_wings", "duck_body", "duck_head", "duck_face"];
-    if (eq["duck.color"] === "d-golden") L.push("duck_shine");
+    const colorArt = artFor(eq["duck.color"] || "d-classic");
+    const L = colorArt ? [{ img: colorArt }] : ART.base.duck ? ["duck_bg", { img: ART.base.duck }] : ["duck_bg", "duck_wings", "duck_body", "duck_head", "duck_face"];
+    if (!colorArt && eq["duck.color"] === "d-golden") L.push("duck_shine");
     ["duck.neck", "duck.eyes", "duck.hat"].forEach(k => { if (eq[k]) L.push(eq[k]); });
     return compose(L, pal, attrs);
   }
@@ -1219,20 +1282,22 @@ const Avatar = (() => {
     if (look.photo) return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" ${attrs || ""}><image href="${look.photo}" x="0" y="0" width="200" height="200" preserveAspectRatio="xMidYMid slice"/></svg>`;
     const skin = SKINS[look.skin] || SKINS[2], hc = HAIR_COLORS[look.hairColor] || HAIR_COLORS[0], hair = HAIR_STYLES.includes(look.hair) ? look.hair : "short";
     const pal = { ...BASE, T: skin, t: tone(skin, .82), L: tone(skin, 1.15), A: hc, a: look.hairColor ? tone(hc, .7) : "#3a302a" };
-    const L = ["bg"]; if (hair === "long") L.push("hair_longback");
-    L.push("ag_neck", eq["agent.outfit"] || "a-tee", "ag_head", "ag_face", "ag_brows", "hair_" + hair);
+    let L;
+    if (ART.base.agent) L = [{ img: ART.base.agent }, eq["agent.outfit"] || "a-tee"];       // your own agent body replaces skin/hair choices
+    else { L = ["agent_bg"]; if (hair === "long") L.push("hair_longback"); L.push("ag_neck", eq["agent.outfit"] || "a-tee", "ag_head", "ag_face", "ag_brows", "hair_" + hair); }
     ["agent.eyes", "agent.head", "agent.neck"].forEach(k => { if (eq[k]) L.push(eq[k]); });
     return compose(L, pal, attrs);
   }
   function hq(eq, attrs) {
     const st = (BY_ID[eq["hq.stage"]] || BY_ID["h-table"]).stage;
-    const L = ["hq" + st]; ["hq.plant", "hq.trophy", "hq.neon"].forEach(k => { if (eq[k]) L.push(eq[k]); });
+    const stArt = artFor(eq["hq.stage"] || "h-table");
+    const L = [stArt ? { img: stArt } : "hq" + st]; ["hq.plant", "hq.trophy", "hq.neon", "hq.decor"].forEach(k => { if (eq[k]) L.push(eq[k]); });
     return compose(L, BASE, attrs);
   }
   function render(av, eq, look, attrs) {
     return av === "agent" ? agent(eq, look || {}, attrs) : av === "hq" ? hq(eq, attrs) : duck(eq, attrs);
   }
-  return { ITEMS, BY_ID, DEFAULTS, SLOT_NAMES, SKINS, HAIR_COLORS, HAIR_STYLES, render };
+  return { ITEMS, BY_ID, DEFAULTS, SLOT_NAMES, SKINS, HAIR_COLORS, HAIR_STYLES, render, setCustom, hasBase: av => !!ART.base[av] };
 })();
 </script>
 <script>
@@ -2655,7 +2720,9 @@ const Avatar = (() => {
   async function backupNow() {
     const now = new Date(), p = n => String(n).padStart(2, "0");
     const name = `tps-notes-backup-${now.getFullYear()}-${p(now.getMonth() + 1)}-${p(now.getDate())}-${p(now.getHours())}${p(now.getMinutes())}.json`;
-    const json = JSON.stringify({ app: "TPS Notes", version: 1, created: now.toISOString(), data: allData() });
+    const art = {};
+    for (const c of customList()) { try { const b = await ArtDB.get(c.id); if (b) art[c.id] = await blobToDataUrl(b); } catch {} }
+    const json = JSON.stringify({ app: "TPS Notes", version: 1, created: now.toISOString(), data: allData(), art });
     const file = new File([json], name, { type: "application/json" });
     let done = false;
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
@@ -2689,6 +2756,7 @@ const Avatar = (() => {
       Object.entries(parsed.data).forEach(([k, v]) => { if (typeof v === "string") localStorage.setItem(k, v); });
       localStorage.setItem("bk-last", String(Date.now()));
     } catch { toast("Restore failed: phone storage is full"); return; }
+    try { await ArtDB.clear(); for (const [id, d] of Object.entries(parsed.art || {})) await ArtDB.put(id, await dataUrlToBlob(d)); } catch {}
     toast("Backup restored");
     setTimeout(() => location.reload(), 600);
   };
@@ -2752,14 +2820,39 @@ const Avatar = (() => {
 
   function setSyncState(s) { syncState = s; renderSync(); }
 
+  // Supabase sends at most 1000 rows per request, so read the table page by page
+  async function getAllRows(path) {
+    const out = [];
+    for (let off = 0; ; off += 1000) {
+      const r = await authed(path + "&order=key.asc&limit=1000&offset=" + off);
+      if (!r.ok) return { ok: false, status: r.status, rows: out };
+      const page = await r.json(); out.push(...page);
+      if (page.length < 1000) return { ok: true, rows: out };
+    }
+  }
+  const lsPut = (k, v) => { try { localStorage.setItem(k, v); return true; } catch { return false; } };
+
+  // Reload to show data pulled from the cloud, at most once a minute, and come back to the same tab
+  function syncReload() {
+    let last = 0; try { last = parseInt(sessionStorage.getItem("sync-reloaded") || "0", 10); } catch {}
+    if (Date.now() - last < 60e3) { toast("Synced. Close and reopen the app to see the newest data."); return; }
+    try {
+      sessionStorage.setItem("sync-reloaded", String(Date.now()));
+      const v = Object.keys(views).find(k => !views[k].hidden);
+      sessionStorage.setItem("sync-view", v === "note" ? "notes" : v || "parser");
+    } catch {}
+    toast("Synced from the cloud"); setTimeout(() => location.reload(), 700);
+  }
+
   async function syncNow(firstTime) {
     if (!syncAuth || !syncCfg || syncBusy) return;
     if (!navigator.onLine) { setSyncState("Offline. Changes will sync when you're back online."); return; }
     syncBusy = true; setSyncState("Syncing...");
     try {
-      const r = await authed("/rest/v1/tps_kv?select=key,value,updated_at");
+      const r = await getAllRows("/rest/v1/tps_kv?select=key,value,updated_at&key=not.like." + encodeURIComponent("art:*"));
       if (!r.ok) throw new Error(r.status === 404 ? "Table tps_kv not found. Run the setup SQL." : "Server error " + r.status);
-      const rows = await r.json();
+      const rows = r.rows;
+      let full = false;
       const remote = new Map(rows.map(x => [x.key, x]));
 
       // First sign-in on a phone that already has notes, while the cloud also has notes: ask which one wins
@@ -2786,11 +2879,11 @@ const Avatar = (() => {
         if (!syncable(row.key)) continue;
         const localT = syncMeta[row.key] || 0;
         if (row.updated_at > localT) {
-          try { localStorage.setItem(row.key, row.value); } catch {}
+          if (!lsPut(row.key, row.value)) { full = true; continue; }     // phone storage full: try again next time, don't pretend it worked
           syncMeta[row.key] = row.updated_at; syncDirty.delete(row.key); pulled = true;
         }
       }
-      if (profs) { try { localStorage.setItem(PROF_KEY, JSON.stringify(profs)); } catch {} }
+      if (profs && !lsPut(PROF_KEY, JSON.stringify(profs))) { full = true; syncProf = jget("sync-prof", {}); }
 
       // --- push local changes ---
       const up = [];
@@ -2813,15 +2906,46 @@ const Avatar = (() => {
         batch.forEach(x => { if (x.key.startsWith("prof:")) syncProf[x.key.slice(5)] = curProfs[x.key.slice(5)].h; else { syncMeta[x.key] = x.updated_at; syncDirty.delete(x.key); } });
       }
       syncDirty.delete(PROF_KEY);                          // profiles were sent person by person above
+      if (await syncArt()) pulled = true;
       jset("sync-meta", syncMeta); jset("sync-dirty", [...syncDirty]); jset("sync-prof", syncProf);
       localStorage.setItem("sync-last", String(Date.now()));
       syncBusy = false;
       setSyncState("");
-      if (pulled) { toast("Synced from the cloud"); setTimeout(() => location.reload(), 700); }
+      if (full) setSyncState("Phone storage is full, so some cloud data couldn't be saved on this phone.");
+      if (pulled) syncReload();
     } catch (err) {
       syncBusy = false;
       setSyncState(/Failed to fetch|NetworkError|Load failed/i.test(err.message) ? "Can't reach the cloud right now. Will retry." : "Sync problem: " + err.message);
     }
+  }
+
+  // Your art: list what's in the cloud, download only what this phone is missing, upload only what the cloud is missing
+  let artSyncT;
+  const syncArtSoon = () => { clearTimeout(artSyncT); if (syncAuth) artSyncT = setTimeout(() => syncNow(), 1500); };
+  async function syncArt() {
+    const meta = customList(), want = new Set(meta.map(c => c.id));
+    const r = await getAllRows("/rest/v1/tps_kv?select=key,updated_at&key=like." + encodeURIComponent("art:*"));
+    if (!r.ok) return false;
+    const remote = new Set(r.rows.map(x => x.key.slice(4)));
+    let local = new Set(); try { local = new Set(await ArtDB.keys()); } catch {}
+    let got = false;
+    const need = [...want].filter(id => !local.has(id) && remote.has(id));
+    for (let i = 0; i < need.length; i += 4) {
+      const q = need.slice(i, i + 4).map(id => `"art:${id}"`).join(",");
+      const d = await authed("/rest/v1/tps_kv?select=key,value&key=in." + encodeURIComponent("(" + q + ")"));
+      if (!d.ok) continue;
+      for (const row of await d.json()) { try { await ArtDB.put(row.key.slice(4), await dataUrlToBlob(row.value)); got = true; } catch {} }
+    }
+    for (const c of meta) {
+      if (!local.has(c.id) || remote.has(c.id)) continue;
+      const b = await ArtDB.get(c.id); if (!b) continue;
+      const w = await authed("/rest/v1/tps_kv", { method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
+        body: JSON.stringify([{ user_id: syncAuth.id, key: "art:" + c.id, value: await blobToDataUrl(b), updated_at: c.t || Date.now() }]) });
+      if (!w.ok) throw new Error("Art upload failed (" + w.status + ")");
+    }
+    for (const id of remote) if (!want.has(id)) await authed("/rest/v1/tps_kv?key=eq." + encodeURIComponent("art:" + id), { method: "DELETE" });
+    if (got) await loadArt();
+    return false;     // art loads in place, no reload needed
   }
 
   function renderSync() {
@@ -2861,15 +2985,80 @@ const Avatar = (() => {
   window.addEventListener("online", () => syncNow());
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") syncNow(); });
 
+  /* ---------- Your art: images live in the phone's file database (too big for normal storage) ---------- */
+  const ArtDB = (() => {
+    let dbp = null;
+    const open = () => dbp || (dbp = new Promise((res, rej) => {
+      const r = indexedDB.open("tps-art", 1);
+      r.onupgradeneeded = () => r.result.createObjectStore("art");
+      r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+    }));
+    const run = (mode, fn) => open().then(db => new Promise((res, rej) => {
+      const tx = db.transaction("art", mode), req = fn(tx.objectStore("art"));
+      tx.oncomplete = () => res(req ? req.result : undefined); tx.onerror = () => rej(tx.error); tx.onabort = () => rej(tx.error);
+    }));
+    return { put: (k, v) => run("readwrite", s => s.put(v, k)), get: k => run("readonly", s => s.get(k)), del: k => run("readwrite", s => s.delete(k)),
+             keys: () => run("readonly", s => s.getAllKeys()), clear: () => run("readwrite", s => s.clear()) };
+  })();
+  const CUSTOM_KEY = "tps-custom-v1";
+  const customList = () => { try { return JSON.parse(localStorage.getItem(CUSTOM_KEY) || "[]"); } catch { return []; } };
+  const saveCustom = list => store.set(CUSTOM_KEY, JSON.stringify(list));
+  const artUrls = {};
+  const blobToDataUrl = b => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(b); });
+  const dataUrlToBlob = async d => (await fetch(d)).blob();
+  // Turn any image into a 32x32 pixel grid (same size as the built-in art).
+  // Each grid cell takes the color that covers most of it; mostly-empty cells stay see-through.
+  async function to32(blob) {
+    const bm = await createImageBitmap(blob), W = bm.width, H = bm.height;
+    const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    const g = cv.getContext("2d", { willReadFrequently: true }); g.imageSmoothingEnabled = false; g.drawImage(bm, 0, 0);
+    const src = g.getImageData(0, 0, W, H).data;
+    const out = new ImageData(32, 32), d = out.data;
+    if (W === 32 && H === 32) d.set(src);
+    else for (let cy = 0; cy < 32; cy++) for (let cx = 0; cx < 32; cx++) {
+      const x0 = Math.floor(cx * W / 32), x1 = Math.max(x0 + 1, Math.floor((cx + 1) * W / 32));
+      const y0 = Math.floor(cy * H / 32), y1 = Math.max(y0 + 1, Math.floor((cy + 1) * H / 32));
+      const step = Math.max(1, Math.floor((x1 - x0) / 12)), counts = new Map(); let total = 0, opaque = 0;
+      for (let y = y0; y < y1; y += step) for (let x = x0; x < x1; x += step) {
+        const i = (y * W + x) * 4; total++;
+        if (src[i + 3] < 128) continue;
+        opaque++; const k = (src[i] << 16) | (src[i + 1] << 8) | src[i + 2]; counts.set(k, (counts.get(k) || 0) + 1);
+      }
+      const o = (cy * 32 + cx) * 4;
+      if (opaque / total < 0.3) continue;
+      let best = 0, bn = -1; counts.forEach((n, k) => { if (n > bn) { bn = n; best = k; } });
+      d[o] = best >> 16 & 255; d[o + 1] = best >> 8 & 255; d[o + 2] = best & 255; d[o + 3] = 255;
+    }
+    return out;
+  }
+  const imgDataToBlob = id => { const c = document.createElement("canvas"); c.width = id.width; c.height = id.height; c.getContext("2d").putImageData(id, 0, 0); return new Promise(r => c.toBlob(r, "image/png")); };
+
+  async function loadArt() {
+    const list = customList();
+    let changed = false;
+    for (const c of list) {
+      if (artUrls[c.id]) continue;
+      try {
+        let b = await ArtDB.get(c.id); if (!b) continue;
+        const bm = await createImageBitmap(b);
+        if (bm.width !== 32 || bm.height !== 32) { b = await imgDataToBlob(await to32(b)); await ArtDB.put(c.id, b); c.w = c.h = 32; changed = true; }   // older full-size imports: shrink to 32x32
+        artUrls[c.id] = URL.createObjectURL(b);
+      } catch {}
+    }
+    if (changed) saveCustom(list);
+    Avatar.setCustom(list, artUrls);
+    if (typeof hudAvatar === "function") { hudAvatar(); if (!views.me.hidden) renderMe(); }
+  }
+
   /* ---------- Me tab: Bread shop, avatars ---------- */
   const avState = { tab: "duck", preview: null };
   const breadBalance = () => stats().bread;
   const equipView = (withPreview) => {
     const eq = { ...Avatar.DEFAULTS, ...bread.equip };
-    if (withPreview && avState.preview) { const it = Avatar.BY_ID[avState.preview]; eq[it.av + "." + it.slot] = it.id; }
+    if (withPreview && avState.preview) { const it = Avatar.BY_ID[avState.preview]; if (it) eq[it.av + "." + it.slot] = it.id; }
     return eq;
   };
-  const owns = id => !!(bread.owned[id] || Avatar.BY_ID[id].price === 0);
+  const owns = id => { const it = Avatar.BY_ID[id]; return !!it && !!(bread.owned[id] || it.price === 0); };
   function applyAccent() {
     const it = Avatar.BY_ID[bread.equip["extra.accent"]];
     if (it && it.color && it.id !== "x-amber") document.documentElement.style.setProperty("--amber", it.color);
@@ -2881,6 +3070,7 @@ const Avatar = (() => {
 
   function renderMe() {
     const s = stats();
+    renderWorkshop();
     $("brBal").textContent = "🍞 " + s.bread.toLocaleString();
     $("brSub").textContent = `Earned ${s.breadEarned.toLocaleString()}, spent ${s.breadSpent.toLocaleString()}` + (bread.freezes ? `. Streak Freezes: ${bread.freezes}` : "");
     const pt = $("brEarn"); pt.innerHTML = "";
@@ -2957,6 +3147,188 @@ const Avatar = (() => {
     });
   }
 
+  /* ---------- Workshop: import your own pixel art ---------- */
+  const WS_TARGETS = {
+    duck:  { base: "Whole duck, all colors (no background)",
+             layers: [["duck_bg", "Background"], ["duck_wings", "Wings"], ["duck_body", "Body"], ["duck_head", "Head"], ["duck_face", "Face (eyes, bill, cheeks)"], ["duck_shine", "Golden Duck sparkles"]],
+             slots: { color: "Whole duck for one color", hat: "Hat", eyes: "Eyewear", neck: "Neckwear" }, newSlots: ["hat", "eyes", "neck"] },
+    agent: { base: "Whole agent (everything but the outfit)",
+             layers: [["agent_bg", "Background"], ["ag_neck", "Neck"], ["ag_head", "Head and ears"], ["ag_face", "Face (eyes, nose, mouth)"], ["ag_brows", "Eyebrows"],
+                      ["hair_short", "Hair: Short"], ["hair_hightop", "Hair: High Top"], ["hair_long", "Hair: Long (front)"], ["hair_longback", "Hair: Long (back)"],
+                      ["hair_curly", "Hair: Curly"], ["hair_bun", "Hair: Bun"], ["hair_buzz", "Hair: Buzz"], ["hair_bald", "Hair: Bald (head shine)"]],
+             slots: { outfit: "Outfit", head: "Headgear", eyes: "Eyewear", neck: "Neckwear" }, newSlots: ["outfit", "head", "eyes", "neck"] },
+    hq:    { base: null, layers: [], slots: { stage: "Whole HQ scene", plant: "Decor", trophy: "Decor", neon: "Decor" }, newSlots: ["decor"] },
+  };
+  const layerLabel = (av, name) => ((WS_TARGETS[av] && WS_TARGETS[av].layers.find(l => l[0] === name)) || [name, name])[1];
+  const NEW_SLOT_NAME = { hat: "hat", eyes: "eyewear", neck: "neckwear", outfit: "outfit", head: "headgear", decor: "decor piece" };
+  let wsPending = null;   // { blob, url, w, h }
+  const wsAv = () => avState.tab === "extra" ? (bread.main || "duck") : avState.tab;
+  function wsTargetValue() { return $("wsWhat").value; }       // "replace:<id>", "new:<slot>", "base:<av>"
+  function wsEntry(id) {
+    const v = wsTargetValue(), [kind, x] = v.split(":"), av = wsAv();
+    if (kind === "replace") { const it = Avatar.BY_ID[x]; return { id, kind, target: x, av, slot: it.slot, name: it.name }; }
+    if (kind === "base") return { id, kind, av, name: WS_TARGETS[av].base };
+    if (kind === "layer") return { id, kind, target: x, av, name: layerLabel(av, x) };
+    return { id, kind: "new", av, slot: x, name: $("wsName").value.trim() || "My " + NEW_SLOT_NAME[x], price: Math.max(0, parseInt($("wsPrice").value, 10) || 0) };
+  }
+  function renderWorkshop() {
+    const av = wsAv(), T = WS_TARGETS[av];
+    $("ws").hidden = !T;
+    if (!T) return;
+    $("wsIntro").textContent = `Draw on a 32×32 canvas in Pixel Studio, export a PNG, and import it here. "Download template" saves your current ${av === "hq" ? "HQ" : av} as a 32×32 picture to draw over.`;
+    // list of your art
+    const box = $("wsList"); box.innerHTML = "";
+    customList().filter(c => c.av === av).forEach(c => {
+      const row = el("div", "wsItem"), img = document.createElement("img");
+      if (artUrls[c.id]) img.src = artUrls[c.id]; img.alt = "";
+      const info = el("div"); info.append(el("b", "", c.kind === "new" ? c.name : c.kind === "base" ? c.name : c.kind === "layer" ? "Base: " + c.name : "Replaces " + c.name));
+      info.append(el("span", "", (c.kind === "new" ? `New ${NEW_SLOT_NAME[c.slot]}, ${c.price ? "🍞 " + c.price.toLocaleString() : "free"}` : "Your drawing") + (c.w ? `, ${c.w}×${c.h}` : "") + (artUrls[c.id] ? "" : ", downloading...")));
+      const del = el("button", "", "Delete"); del.type = "button"; del.onclick = () => wsDelete(c);
+      row.append(img, info, del); box.appendChild(row);
+    });
+  }
+  function wsFillTargets() {
+    const av = wsAv(), T = WS_TARGETS[av], sel = $("wsWhat"); sel.innerHTML = "";
+    const group = label => { const g = document.createElement("optgroup"); g.label = label; sel.appendChild(g); return g; };
+    const opt = (g, v, text) => { const o = document.createElement("option"); o.value = v; o.textContent = text; g.appendChild(o); };
+    const gNew = group("Add a new item to the shop");
+    T.newSlots.forEach(sl => opt(gNew, "new:" + sl, "New " + NEW_SLOT_NAME[sl]));
+    if (T.base || T.layers.length) {
+      const gB = group(av === "duck" ? "Base duck" : "Base agent");
+      if (T.base) opt(gB, "base:" + av, T.base);
+      T.layers.forEach(([name, label]) => opt(gB, "layer:" + name, label));
+    }
+    const bySlot = {};
+    Avatar.ITEMS.filter(i => i.av === av && T.slots[i.slot] && !i.custom).forEach(i => (bySlot[T.slots[i.slot]] = bySlot[T.slots[i.slot]] || []).push(i));
+    Object.entries(bySlot).forEach(([label, items]) => { const g = group(label === "Decor" ? "Decor" : label + (items.length > 1 && /^(Hat|Outfit)$/.test(label) ? "s" : "")); items.forEach(i => opt(g, "replace:" + i.id, i.name)); });
+    sel.value = "new:" + T.newSlots[0];
+  }
+  // Two drawings for the same spot: the newer one replaces the older
+  const wsSameTarget = (c, e) => (e.kind === "replace" || e.kind === "layer") ? (c.kind === e.kind && c.target === e.target) : e.kind === "base" ? (c.kind === "base" && c.av === e.av) : false;
+  const artUrlsHasColor = id => customList().some(c => c.kind === "replace" && c.target === id);
+  function wsPreview() {
+    if (!wsPending) return;
+    const av = wsAv(), tmpId = "c-preview", e = wsEntry(tmpId);
+    $("wsNewFields").hidden = e.kind !== "new";
+    const list = customList().filter(c => !wsSameTarget(c, e));
+    Avatar.setCustom([...list, e], { ...artUrls, [tmpId]: wsPending.url });
+    const eq = equipView(false), look = { ...myLook(), photo: null };
+    if (e.kind === "replace") eq[e.av + "." + e.slot] = e.target;
+    if (e.kind === "new") eq[e.av + "." + e.slot] = tmpId;
+    if (e.kind === "layer" && /^hair_/.test(e.target)) look.hair = e.target === "hair_longback" ? "long" : e.target.slice(5);
+    if (e.kind === "layer" && e.target === "duck_shine") eq["duck.color"] = "d-golden";
+    if (e.kind === "layer" && av === "duck" && artUrlsHasColor(eq["duck.color"])) eq["duck.color"] = "d-classic";
+    const svg = Avatar.render(av, eq, look, 'role="img" aria-label="Preview with your art"');
+    Avatar.setCustom(customList(), artUrls);
+    $("wsPrev").innerHTML = "";
+    const f1 = document.createElement("figure"), im = document.createElement("img");
+    im.className = "art"; im.src = wsPending.url; im.alt = "Your drawing"; f1.append(im, el("figcaption", "", "Your drawing"));
+    const f2 = document.createElement("figure"); f2.innerHTML = svg; f2.appendChild(el("figcaption", "", "In the game"));
+    $("wsPrev").append(f1, f2);
+  }
+
+  // Background removal: flood-fill the color touching the edges, so the same color inside the drawing is kept
+  async function wsProcess() {
+    const p = wsPending; if (!p) return;
+    const id = new ImageData(new Uint8ClampedArray(p.grid.data), 32, 32);
+    if ($("wsBg").checked) {     // flood-fill the color touching the edges, so the same color inside the drawing is kept
+      const d = id.data, c0 = [d[0], d[1], d[2]], tol = 24;
+      const same = i => d[i + 3] > 0 && Math.abs(d[i] - c0[0]) + Math.abs(d[i + 1] - c0[1]) + Math.abs(d[i + 2] - c0[2]) <= tol;
+      const seen = new Uint8Array(1024), stack = [];
+      for (let i = 0; i < 32; i++) stack.push(i, 992 + i, i * 32, i * 32 + 31);
+      while (stack.length) {
+        const k = stack.pop(); if (seen[k]) continue; seen[k] = 1;
+        if (!same(k * 4)) continue;
+        d[k * 4 + 3] = 0;
+        const x = k % 32;
+        if (x > 0) stack.push(k - 1); if (x < 31) stack.push(k + 1); if (k >= 32) stack.push(k - 32); if (k < 992) stack.push(k + 32);
+      }
+    }
+    p.blob = await imgDataToBlob(id);
+    if (p.url) URL.revokeObjectURL(p.url);
+    p.url = URL.createObjectURL(p.blob);
+    wsPreview();
+  }
+  $("wsImport").onclick = () => { $("wsFile").value = ""; $("wsFile").click(); };
+  $("wsFile").onchange = async () => {
+    const f = $("wsFile").files[0]; $("wsFile").value = ""; if (!f) return;
+    let bm, grid; try { bm = await createImageBitmap(f); grid = await to32(f); } catch { toast("Couldn't open that image"); return; }
+    const a = grid.data, opaque = [0, 31, 992, 1023].every(k => a[k * 4 + 3] > 250);
+    if (wsPending && wsPending.url) URL.revokeObjectURL(wsPending.url);
+    wsPending = { grid, blob: null, url: null, w: 32, h: 32 };
+    const is32 = bm.width === 32 && bm.height === 32;
+    $("wsInfo").textContent = (is32 ? "32×32, the standard size." : `${bm.width}×${bm.height}, shrunk to 32×32.` + (bm.width !== bm.height ? " It isn't square, so it was stretched to fit." : "")) +
+      (opaque ? " The background isn't see-through, so background removal is on." : " Background is already see-through.");
+    $("wsBg").checked = opaque;
+    wsFillTargets(); $("wsEdit").hidden = false; $("wsName").value = ""; $("wsPrice").value = "0";
+    await wsProcess();
+    $("wsEdit").scrollIntoView({ block: "start", behavior: "smooth" });
+  };
+  $("wsWhat").onchange = wsPreview;
+  $("wsBg").onchange = wsProcess;
+  const wsClose = () => {
+    if (wsPending && wsPending.url) URL.revokeObjectURL(wsPending.url);
+    wsPending = null; $("wsEdit").hidden = true; $("wsPrev").innerHTML = "";
+  };
+  $("wsCancel").onclick = wsClose;
+  $("wsSave").onclick = async () => {
+    if (!wsPending) return;
+    const id = "c-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    const e = { ...wsEntry(id), t: Date.now(), w: wsPending.w, h: wsPending.h };
+    try { await ArtDB.put(id, wsPending.blob); }
+    catch { toast("Couldn't save the image. Phone storage may be full."); return; }
+    let list = customList();
+    const old = list.filter(c => wsSameTarget(c, e));
+    for (const c of old) await wsRemoveImage(c.id);
+    list = list.filter(c => !old.includes(c)); list.push(e); saveCustom(list);
+    artUrls[id] = URL.createObjectURL(wsPending.blob);
+    wsClose(); Avatar.setCustom(customList(), artUrls);
+    if (e.kind === "new" && e.price === 0) { bread.equip[e.av + "." + e.slot] = id; saveBread(); }
+    hudAvatar(); renderMe(); syncArtSoon();
+    toast(e.kind === "new" ? `${e.name} added to the shop` : "Your drawing is in");
+  };
+  async function wsRemoveImage(id) {
+    try { await ArtDB.del(id); } catch {}
+    if (artUrls[id]) { URL.revokeObjectURL(artUrls[id]); delete artUrls[id]; }
+  }
+  async function wsDelete(c) {
+    if (!confirm(c.kind === "new" ? `Delete "${c.name}"? It's removed from the shop, and any Bread you spent on it is refunded.` : `Delete your drawing for ${c.name}? The built-in art comes back.`)) return;
+    saveCustom(customList().filter(x => x.id !== c.id));
+    await wsRemoveImage(c.id);
+    if (c.kind === "new") {
+      Object.keys(bread.equip).forEach(k => { if (bread.equip[k] === c.id) delete bread.equip[k]; });
+      delete bread.owned[c.id]; bread.spent = (bread.spent || []).filter(x => x.id !== c.id); saveBread();
+    }
+    Avatar.setCustom(customList(), artUrls); hudAvatar(); refreshHUD(); renderMe(); syncArtSoon();
+    toast("Deleted");
+  }
+
+  // Template: your current character (no accessories) as a full-size PNG to draw over
+  $("wsTpl").onclick = async () => {
+    const av = wsAv(), S = 32, eq = { ...Avatar.DEFAULTS };
+    if (av === "duck") eq["duck.color"] = bread.equip["duck.color"] || "d-classic";
+    if (av === "agent") eq["agent.outfit"] = bread.equip["agent.outfit"] || "a-tee";
+    if (av === "hq") eq["hq.stage"] = bread.equip["hq.stage"] || "h-table";
+    const cv = document.createElement("canvas"); cv.width = cv.height = S;
+    const g = cv.getContext("2d"); g.imageSmoothingEnabled = false;
+    const svg = Avatar.render(av, eq, { ...myLook(), photo: null }, `width="${S}" height="${S}"`);
+    const custom = (svg.match(/<image href="([^"]+)"/g) || []).map(m => m.slice(13, -1));
+    if (custom.length) {     // your own drawings: draw them directly (images inside an SVG can't be exported)
+      const plain = svg.replace(/<image [^>]*\/>/g, "");
+      await drawSvg(g, plain, S);
+      for (const u of custom) { const b = await (await fetch(u)).blob(); g.drawImage(await createImageBitmap(b), 0, 0, S, S); }
+    } else await drawSvg(g, svg, S);
+    const blob = await new Promise(r => cv.toBlob(r, "image/png"));
+    const name = `tps-template-${av}-32x32.png`, file = new File([blob], name, { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: "TPS Notes template" }); return; } catch (err) { if (err && err.name === "AbortError") return; } }
+    const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast("Template saved to Downloads");
+  };
+  function drawSvg(g, svg, S) {
+    return new Promise(res => { const im = new Image(); im.onload = () => { g.drawImage(im, 0, 0, S, S); res(); }; im.onerror = res; im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); });
+  }
+
   function itemTap(it, st) {
     if (st.locked) { toast("Upgrade your HQ in order"); return; }
     if (it.consumable) { avState.preview = it.id; renderMe(); return; }
@@ -3028,10 +3400,11 @@ const Avatar = (() => {
 
   /* ---------- game init ---------- */
   protectStorage(); renderBackup(); renderSync(); syncNow();
+  try { const v = sessionStorage.getItem("sync-view"); sessionStorage.removeItem("sync-view"); if (v && views[v] && v !== "parser") show(v); } catch {}
   { const fresh = checkAchievements(stats()); if (fresh.length) { refreshHUD(); setTimeout(() => toast(fresh.length === 1 ? `★ Achievement: ${fresh[0].n}  +${achReward(fresh[0].id)} Bread` : `★ ${fresh.length} achievements unlocked! +${fresh.reduce((x, a) => x + achReward(a.id), 0)} Bread`), 900); } }
   if (!syncAuth) backupReminder();      // cloud sync makes manual backups optional
   if (!Ranking.selfTest().ok) console.warn("Ranking self-test failed", Ranking.selfTest());
-  applyAccent(); useFreezes();
+  applyAccent(); useFreezes(); loadArt();
   refreshHUD();
 
   /* ---------- offline ---------- */
