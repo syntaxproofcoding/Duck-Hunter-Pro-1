@@ -227,7 +227,7 @@
   .badge { display: inline-block; min-width: 18px; padding: 0 5px; margin-left: 4px; border-radius: 9px; background: var(--danger); color: #fff; font-size: .7rem; line-height: 18px; vertical-align: 1px; }
   .workBar { display: flex; gap: 8px; margin-bottom: 10px; }
   .workBar select { flex: 1; min-width: 0; }
-  #workState.on { border-color: var(--amber); }
+  #workState.on, #workCounty.on { border-color: var(--amber); }
   .workBar button { flex: none; padding: 0 12px; font-size: .85rem; }
   .seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
   .searchBox { position: relative; margin-bottom: 10px; }
@@ -431,6 +431,8 @@
   <div class="workBar">
     <label for="workState" class="sr">Which state</label>
     <select id="workState" class="text"></select>
+    <label for="workCounty" class="sr">Which county</label>
+    <select id="workCounty" class="text" hidden></select>
   </div>
   <div class="workBar">
     <button id="workPriv" type="button" style="flex:1"></button>
@@ -1609,7 +1611,11 @@ const Avatar = (() => {
   // State filter: read from the end of each entry's address ("..., Hampton, GA 30228")
   let workState = store.get("workstate") || "";
   const stateOf = addr => { const m = String(addr || "").toUpperCase().match(/\b([A-Z]{2})\.?\s*(?:\d{5}(?:-\d{4})?)?\s*(?:USA?)?\s*$/); return m ? m[1] : ""; };
-  $("workState").onchange = () => { workState = $("workState").value; store.set("workstate", workState); workLimit = 60; renderWork(); window.scrollTo(0, 0); };
+  $("workState").onchange = () => { workState = $("workState").value; store.set("workstate", workState); workCounty = ""; store.set("workcounty", ""); workLimit = 60; renderWork(); window.scrollTo(0, 0); };
+  // County filter: only shown once a state is picked. "Henry County" and "Henry" count as the same county.
+  let workCounty = store.get("workcounty") || "";
+  const countyOf = c => String(c || "").replace(/\s+(county|parish|borough)\s*$/i, "").trim().replace(/\s+/g, " ").replace(/\b\w/g, x => x.toUpperCase()).replace(/\B\w+/g, x => x.toLowerCase());
+  $("workCounty").onchange = () => { workCounty = $("workCounty").value; store.set("workcounty", workCounty); workLimit = 60; renderWork(); window.scrollTo(0, 0); };
   document.querySelectorAll("#workSeg button").forEach(b => b.onclick = () => { workFilter = b.dataset.f; workLimit = 60; renderWork(); window.scrollTo(0, 0); });
   $("workMore").onclick = () => { workLimit += 60; renderWork(); };
 
@@ -1657,8 +1663,25 @@ const Avatar = (() => {
     if (ss.value !== workState) { workState = ""; ss.value = ""; }
     ss.classList.toggle("on", !!workState);
 
+    const inState = inNote.filter(e => !workState || (workState === "-" ? !stateOf(e.address) : stateOf(e.address) === workState));
+    const cs = $("workCounty"), showCounty = !!workState && workState !== "-";
+    cs.hidden = !showCounty;
+    if (!showCounty) workCounty = "";
+    else {
+      const cCount = {}; let noCounty = 0;
+      inState.forEach(e => { const c = countyOf(e.county); if (c) cCount[c] = (cCount[c] || 0) + 1; else noCounty++; });
+      cs.innerHTML = "";
+      cs.appendChild(el("option", "", `All counties (${inState.length})`)).value = "";
+      Object.keys(cCount).sort().forEach(c => { const o = el("option", "", `${c} (${cCount[c]})`); o.value = c; cs.appendChild(o); });
+      if (noCounty) { const o = el("option", "", `No county listed (${noCounty})`); o.value = "-"; cs.appendChild(o); }
+      if (workCounty && workCounty !== "-" && !cCount[workCounty]) { const o = el("option", "", `${workCounty} (0)`); o.value = workCounty; cs.appendChild(o); }
+      cs.value = workCounty;
+      if (cs.value !== workCounty) { workCounty = ""; cs.value = ""; }
+      cs.classList.toggle("on", !!workCounty);
+    }
+
     const now = Date.now();
-    const cards = inNote.filter(e => !workState || (workState === "-" ? !stateOf(e.address) : stateOf(e.address) === workState))
+    const cards = inState.filter(e => !workCounty || (workCounty === "-" ? !countyOf(e.county) : countyOf(e.county) === workCounty))
       .map(e => ({ e, sc: cardScore(work[e.fp]?.events || [], e.tier, now) }));
     const q = workQuery.trim();
     const matched = q ? cards.filter(c => matchesSearch(c.e, q)) : cards;
@@ -1681,7 +1704,10 @@ const Avatar = (() => {
         hint.appendChild(document.createElement("br"));
         elsewhere.forEach(k => { const b = el("button", "", `${NAMES[k]} (${counts[k]})`); b.type = "button"; b.onclick = () => { workFilter = k; workLimit = 60; renderWork(); }; hint.appendChild(b); });
       }
-      if (!matched.length && (sel.value || workState)) hint.appendChild(document.createTextNode(sel.value && workState ? " Try All notes and All states." : sel.value ? " Try All notes." : " Try All states."));
+      if (!matched.length && (sel.value || workState)) {
+        const tries = [sel.value && "All notes", workCounty && "All counties", workState && "All states"].filter(Boolean);
+        hint.appendChild(document.createTextNode(" Try " + tries.join(" or ") + "."));
+      }
     }
     if (workFilter === "callback") list.sort((a, b) => a.sc.cb - b.sc.cb);
     else if (workFilter === "done" || workFilter === "hidden") list.sort((a, b) => b.sc.last.t - a.sc.last.t);
