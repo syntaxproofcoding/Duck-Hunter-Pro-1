@@ -141,6 +141,14 @@
   .sheet .notes { margin-top: 0; }
   .sheet .newRow { display: flex; gap: 8px; margin-top: 12px; }
   .sheet .newRow button { flex: none; }
+  .naOpts { display: grid; gap: 8px; margin-top: 12px; }
+  .naOpts button { min-height: 54px; font-size: 1rem; }
+  .vmNote { font-size: .8rem; color: var(--amber); font-weight: 700; margin-top: 4px; }
+  .sgBox { border: 1.5px solid var(--amber); border-radius: var(--r-lg); padding: 12px; margin: 0 0 14px; background: var(--well); }
+  .sgBox p { margin: 0 0 10px; font-size: .9rem; color: var(--muted); }
+  .sgBox p b { color: var(--text); }
+  .sgBox button { width: 100%; min-height: 54px; font-size: 1rem; }
+  .sheetOr { font-size: .8rem; color: var(--muted); margin: 0 2px 8px; font-weight: 700; }
   .sheet .preview { white-space: pre-wrap; font-size: .82rem; color: var(--muted); background: var(--well); border-radius: var(--r-sm); padding: 10px 12px; margin: 0 0 14px; }
 
   #toast {
@@ -203,9 +211,21 @@
   .ach { border: 1.5px solid var(--line); border-radius: var(--r-sm); padding: 10px; }
   .ach .n { font-weight: 700; font-size: .9rem; }
   .ach .d { font-size: .78rem; color: var(--muted); margin-top: 2px; }
-  .ach.on { border-color: var(--amber); }
-  .ach.on .n::before { content: "★ "; color: var(--amber); }
-  .ach:not(.on) { opacity: .55; }
+  .ach { --tcol: #c07a3c; }
+  .ach.t-silver { --tcol: #9fb0c4; } .ach.t-gold { --tcol: #f0b429; } .ach.t-legend { --tcol: #c084fc; }
+  .ach.on { border-color: var(--tcol); box-shadow: inset 0 0 0 1px var(--tcol); }
+  .ach.on .n::before { content: "★ "; color: var(--tcol); }
+  .ach:not(.on) .n, .ach:not(.on) .d { opacity: .6; }
+  .ach .ft { display: flex; justify-content: space-between; gap: 6px; margin-top: 6px; font-size: .7rem; font-weight: 700; }
+  .ach .ft { flex-wrap: wrap; } .ach .rw { color: var(--tcol); white-space: nowrap; } .ach .pc { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; margin-left: auto; }
+  .ach .bar { height: 5px; margin-top: 5px; } .ach .bar i { background: var(--tcol); }
+  .achGrp { border-top: 1px solid var(--line); }
+  .achGrp summary { display: flex; justify-content: space-between; align-items: center; min-height: 46px; cursor: pointer; font-weight: 700; list-style: none; }
+  .achGrp summary::-webkit-details-marker { display: none; }
+  .achGrp summary::before { content: "▸"; color: var(--muted); margin-right: 8px; }
+  .achGrp[open] summary::before { content: "▾"; }
+  .achGrp summary span { flex: 1; } .achGrp summary b { color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
+  .achGrp .achs { padding-bottom: 12px; }
   .fine { font-size: .8rem; color: var(--muted); margin: 4px 2px 0; }
 
   #xpPop {
@@ -340,6 +360,65 @@
   .swRow { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: .9rem; padding: 4px 0; }
   .notes .swRow span { flex: 1; min-width: 0; }
   .notes .swRow button { width: auto; display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; flex: none; border-radius: var(--r-sm); }
+  /* ---------- Stats: header, sub-tabs, periods, chart ---------- */
+  :root { --chart: #c08410; }
+  @media (prefers-color-scheme: light) { :root { --chart: #b07800; } }
+  .stHead { margin-bottom: 12px; }
+  .stHeadTop { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .stStreak { text-align: right; } .stStreak b { display: block; font-size: 1.6rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .stStreak b::before { content: "🔥 "; font-size: 1.1rem; } .stStreak span { font-size: .78rem; color: var(--muted); }
+  .stTabs { grid-template-columns: repeat(3, 1fr); }
+  .perSeg { grid-template-columns: repeat(5, 1fr); gap: 4px; margin-bottom: 8px; }
+  .perSeg button { min-height: 40px; font-size: .78rem; padding: 0 2px; }
+  .perNav { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: 6px; margin: 0 0 12px; text-align: center; }
+  .perNav button { min-height: 40px; padding: 0; font-size: 1.4rem; line-height: 1; }
+  .perNav button:disabled { opacity: .25; }
+  .perNav b { display: block; font-size: 1.02rem; } .perNav span { display: block; font-size: .78rem; color: var(--muted); }
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tile { background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--r-lg); padding: 12px; min-width: 0; }
+  .tile .k { font-size: .76rem; color: var(--muted); font-weight: 700; letter-spacing: .03em; }
+  .tile .v { font-size: 1.55rem; font-weight: 800; line-height: 1.15; margin-top: 4px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .tile .s { font-size: .76rem; color: var(--muted); margin-top: 3px; }
+  .tile .d { font-size: .74rem; font-weight: 700; margin-top: 5px; color: var(--muted); }
+  .tile .d.up { color: var(--ok); } .tile .d.dn { color: var(--danger); }
+  .tile .bar { height: 6px; margin-top: 8px; } .tile .bar i { background: var(--ok); }
+  .tile.wide { grid-column: 1 / -1; }
+  .chHead { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .chHead h3 { margin: 0; }
+  .chMetric { display: flex; gap: 4px; }
+  .chMetric button { min-height: 34px; padding: 0 10px; font-size: .78rem; border-radius: 17px; font-weight: 700; color: var(--muted); }
+  .chMetric button.on { color: var(--text); border-color: var(--text); }
+  .chWrap { position: relative; padding-top: 16px; }
+  .chMax { position: absolute; top: 0; left: 0; font-size: .7rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .chart { height: 130px; display: flex; align-items: flex-end; gap: 2px; border-bottom: 1.5px solid var(--line);
+    background: linear-gradient(to top, transparent calc(50% - .5px), var(--line) calc(50% - .5px), var(--line) calc(50% + .5px), transparent calc(50% + .5px)); background-size: 100% 100%; }
+  .chart button { flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; border-radius: 0; background: transparent; display: flex; align-items: flex-end; min-height: 0; }
+  .chart button i { display: block; width: 100%; background: var(--chart); border-radius: 4px 4px 0 0; min-height: 0; }
+  .chart button.sel i { background: var(--text); }
+  .chart button:focus-visible { outline: 2px solid var(--text); outline-offset: 1px; }
+  .chAxis { display: flex; gap: 2px; margin-top: 4px; }
+  .chAxis span { flex: 1 1 0; min-width: 0; text-align: center; font-size: .66rem; color: var(--muted); white-space: nowrap; overflow: visible; }
+  .chRead { min-height: 1.3em; margin: 8px 0 0; font-size: .86rem; color: var(--text); font-variant-numeric: tabular-nums; }
+  .chTable { margin-top: 6px; } .chTable summary { font-size: .82rem; color: var(--muted); min-height: 32px; cursor: pointer; }
+  .chTable table { width: 100%; border-collapse: collapse; font-size: .84rem; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .chTable td { padding: 4px 2px; border-top: 1px solid var(--line); } .chTable td:last-child { text-align: right; font-weight: 700; }
+  .orow { display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; align-items: center; margin-top: 10px; font-size: .9rem; }
+  .orow:first-child { margin-top: 0; }
+  .orow b { font-variant-numeric: tabular-nums; } .orow .bar { grid-column: 1 / -1; height: 6px; } .orow .bar i { background: var(--chart); }
+  .emptyNote { color: var(--muted); font-size: .88rem; margin: 0; }
+  /* ---------- Workshop ---------- */
+  .wsPrev { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0 6px; }
+  .wsPrev figure { margin: 0; text-align: center; }
+  .wsPrev figcaption { font-size: .74rem; color: var(--muted); margin-top: 4px; }
+  .wsPrev .art, .wsPrev svg { width: 100%; aspect-ratio: 1; display: block; border-radius: 12px; border: 2px solid var(--line); image-rendering: pixelated; object-fit: contain;
+    background: repeating-conic-gradient(#2a3242 0 25%, #222a38 0 50%) 0 0 / 16px 16px; }
+  .wsChk { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: .9rem; color: var(--muted); margin-top: 6px; }
+  .wsChk input { width: 20px; height: 20px; accent-color: var(--amber); }
+  .wsItem { display: grid; grid-template-columns: 48px 1fr auto; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+  .wsItem:first-child { margin-top: 12px; }
+  .wsItem img { width: 48px; height: 48px; image-rendering: pixelated; border-radius: 8px; border: 1.5px solid var(--line); background: var(--well); object-fit: contain; }
+  .wsItem b { display: block; font-size: .9rem; } .wsItem span { font-size: .76rem; color: var(--muted); }
+  .wsItem button { min-height: 40px; padding: 0 12px; font-size: .82rem; color: var(--danger); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   @media (prefers-reduced-motion: reduce) { button:active { transform: none; } .sheet { animation: none; } }
 </style>
@@ -489,34 +568,90 @@
     </div>
   </div>
   <div class="stats" id="shop" style="margin-top:12px"></div>
+
+  <div class="panel wsPanel" id="ws" style="margin-top:12px">
+    <h3>Workshop: your own art</h3>
+    <p class="fine" style="margin:0 0 10px" id="wsIntro"></p>
+    <div class="row" style="margin-top:0">
+      <button id="wsTpl" type="button">Download template</button>
+      <button id="wsImport" type="button" class="primary">Import art</button>
+    </div>
+    <input id="wsFile" type="file" accept="image/png,image/*" hidden>
+    <div id="wsEdit" hidden>
+      <div class="wsPrev" id="wsPrev"></div>
+      <p class="fine" id="wsInfo"></p>
+      <label class="lbl" for="wsWhat">What is it?</label>
+      <select id="wsWhat" class="text"></select>
+      <div id="wsNewFields" hidden>
+        <label class="lbl" for="wsName">Item name</label>
+        <input id="wsName" class="text" maxlength="28" autocomplete="off" placeholder="Viking Helmet">
+        <label class="lbl" for="wsPrice">Price in Bread</label>
+        <input id="wsPrice" class="text" type="number" inputmode="numeric" min="0" max="99999" value="0">
+      </div>
+      <label class="wsChk"><input type="checkbox" id="wsBg"> Remove the background color</label>
+      <div class="row"><button id="wsCancel" type="button" class="ghost">Cancel</button><button id="wsSave" type="button" class="primary">Save</button></div>
+    </div>
+    <div id="wsList"></div>
+  </div>
 </section>
 
 <!-- Stats -->
 <section id="viewStats" hidden>
-  <div class="stats">
-    <div class="panel">
-      <h3>Level</h3>
-      <div class="big" id="stLevel">Level 1</div>
-      <div class="bar" style="margin-top:10px"><i id="stBar"></i></div>
-      <div class="sub" id="stXp"></div>
+  <div class="panel stHead">
+    <div class="stHeadTop">
+      <div><div class="big" id="stLevel">Level 1</div><div class="sub" id="stXp" style="margin-top:2px"></div></div>
+      <div class="stStreak"><b id="stStreak">0</b><span id="stBest">day streak</span></div>
     </div>
-    <div class="split">
-      <div class="panel"><h3>Today</h3><div class="big" id="stToday">0</div><div class="sub" id="stTodaySub"></div></div>
-      <div class="panel"><h3>Streak</h3><div class="big" id="stStreak">0</div><div class="sub" id="stBest"></div></div>
+    <div class="bar" style="margin-top:10px"><i id="stBar"></i></div>
+  </div>
+  <div class="seg stTabs" id="stSeg">
+    <button type="button" data-v="act" class="on">Activity</button>
+    <button type="button" data-v="tro">Trophies</button>
+    <button type="button" data-v="set">Settings</button>
+  </div>
+
+  <div id="stAct" class="stats">
+    <div class="seg perSeg" id="perSeg">
+      <button type="button" data-p="day" class="on">Today</button>
+      <button type="button" data-p="week">Week</button>
+      <button type="button" data-p="month">Month</button>
+      <button type="button" data-p="year">Year</button>
+      <button type="button" data-p="all">All time</button>
     </div>
+    <div class="perNav">
+      <button id="perPrev" type="button" aria-label="Previous period">&#8249;</button>
+      <div><b id="perLabel"></b><span id="perSub"></span></div>
+      <button id="perNext" type="button" aria-label="Next period">&#8250;</button>
+    </div>
+    <div class="tiles" id="perTiles"></div>
+    <p class="fine" id="perNote" hidden style="margin:-4px 2px 0">▲▼ compare with the same point in the previous period.</p>
+    <div class="panel chartPanel">
+      <div class="chHead"><h3 id="chTitle">Activity</h3>
+        <div class="chMetric" id="chMetric">
+          <button type="button" data-m="calls" class="on">Calls</button>
+          <button type="button" data-m="entries">Entries</button>
+          <button type="button" data-m="wins">Wins</button>
+          <button type="button" data-m="money">$</button>
+        </div>
+      </div>
+      <div class="chWrap"><span class="chMax" id="chMax"></span><div class="chart" id="chart"></div></div>
+      <div class="chAxis" id="chAxis"></div>
+      <p class="chRead" id="chRead" aria-live="polite"></p>
+      <details class="chTable"><summary>Show as table</summary><table id="chTable"></table></details>
+    </div>
+    <div class="panel"><h3>Call outcomes</h3><div id="perOut"></div></div>
+    <div class="panel"><h3 id="perRankTitle">Ranks added</h3><div id="stTiers"></div></div>
+  </div>
+
+  <div id="stTro" class="stats" hidden>
+    <div class="panel"><h3 style="display:flex;justify-content:space-between">Achievements <span id="achCount"></span></h3><div id="stAchs"></div></div>
+  </div>
+
+  <div id="stSet" class="stats" hidden>
     <div class="panel">
       <h3>Daily goal</h3>
       <div class="goalRow"><label for="goalIn">Entries per day</label><input id="goalIn" class="text" type="number" inputmode="numeric" min="1" max="999"></div>
     </div>
-    <div class="panel">
-      <h3>Calls</h3>
-      <div class="split"><div><div class="big" id="stCallsToday">0</div><div class="sub">calls today</div></div>
-      <div><div class="big" id="stWins">0</div><div class="sub" id="stWinRate">successes</div></div></div>
-      <div class="split" style="margin-top:14px"><div><div class="big" id="stSecToday">$0</div><div class="sub">secured today</div></div>
-      <div><div class="big" id="stSec">$0</div><div class="sub" id="stBestDeal">secured total</div></div></div>
-    </div>
-    <div class="panel"><h3>Ranks in your notes</h3><div id="stTiers"></div></div>
-    <div class="panel"><h3>Achievements</h3><div class="achs" id="stAchs"></div></div>
     <div class="panel" id="syncPanel">
       <h3>Cloud sync</h3>
       <div id="syncSetup" hidden>
@@ -538,7 +673,7 @@
       <div id="syncOn" hidden>
         <div class="sub" id="syncWho" style="margin-top:0"></div>
         <div class="sub" id="syncStatus"></div>
-        <div class="row"><button id="syncNowBtn" type="button">Sync now</button><button id="syncOut" type="button" class="ghost">Sign out</button></div>
+        <div class="row"><button id="syncNowBtn"        <div class="row"><button id="syncNowBtn" type="button">Sync now</button><button id="syncOut" type="button" class="ghost">Sign out</button></div>
       </div>
     </div>
     <div class="panel" id="backupPanel">
@@ -557,7 +692,7 @@
 <div class="dock" id="dock"><button id="copyAll" type="button" class="primary" disabled>Copy to note</button></div>
 
 <!-- Incoming caller lookup (opened by MacroDroid with #call=NUMBER) -->
-<div class="scrim" id="callSheet" hidden>
+<div class="scrim" id="callSheet" style="z-index:9" hidden>
   <div class="sheet tall" role="dialog" aria-modal="true" aria-labelledby="callTitle">
     <h2 id="callTitle"></h2>
     <p class="callNum" id="callNum"></p>
@@ -568,11 +703,27 @@
 </div>
 
 <!-- Copy-to-note menu -->
+<!-- No answer: voicemail left? -->
+<div class="scrim" id="naSheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="naTitle">
+    <h2 id="naTitle">No answer. Did you leave a voicemail?</h2>
+    <p class="sub" id="naWho" style="margin:-6px 0 4px"></p>
+    <p class="fine" id="naLast" hidden style="color:var(--amber);font-weight:700;font-size:.88rem"></p>
+    <div class="naOpts">
+      <button id="naVm" type="button" class="primary">Yes, left a voicemail</button>
+      <button id="naNoVm" type="button">No voicemail</button>
+    </div>
+    <button id="naCancel" type="button" class="ghost" style="width:100%;margin-top:8px">Cancel</button>
+  </div>
+</div>
+
 <div class="scrim" id="sheet" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
     <h2 id="sheetTitle">Copy to which note?</h2>
+    <div class="sgBox" id="sgBox" hidden><p id="sgText"></p><button id="sgYes" type="button" class="primary"></button></div>
     <div class="sheetTier"><span class="chip" id="sheetChip"></span><span class="gain" id="sheetGain"></span></div>
     <p class="preview" id="sheetPreview"></p>
+    <p class="sheetOr" id="sheetOr" hidden>Or pick another note</p>
     <ul class="notes" id="sheetList"></ul>
     <div class="newRow">
       <label for="sheetNew" class="sr">New note name</label>
@@ -631,7 +782,7 @@
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cbTitle">
     <h2 id="cbTitle">Call back</h2>
     <p class="sub" id="cbWho" style="margin:-6px 0 12px"></p>
-    <div class="seg two" id="cbKind">
+    <div class="seg two" id="cbKind" hidden>
       <button type="button" data-k="cb_voicemail" class="on"><b id="cbPtsVm"></b>Left a voicemail</button>
       <button type="button" data-k="cb_answered"><b id="cbPtsAns"></b>They answered</button>
     </div>
@@ -1078,7 +1229,7 @@ const Avatar = (() => {
   ];
   const BY_ID = Object.fromEntries(ITEMS.map(i => [i.id, i]));
   const DEFAULTS = { "duck.color": "d-classic", "agent.outfit": "a-tee", "hq.stage": "h-table", "extra.accent": "x-amber" };
-  const SLOT_NAMES = { color: "Feathers", hat: "Hats", eyes: "Eyewear", neck: "Neckwear", outfit: "Outfits", head: "Headgear",
+  const SLOT_NAMES = { decor: "Your decor", color: "Feathers", hat: "Hats", eyes: "Eyewear", neck: "Neckwear", outfit: "Outfits", head: "Headgear",
                        stage: "Headquarters", plant: "Decor", trophy: "Decor", neon: "Decor", accent: "App accent color", flock: "Duck View", freeze: "Streak protection" };
 
   const SKINS = ["#f6d7c3", "#eac0a0", "#d39c74", "#a86b45", "#7a4a2c", "#4d2e1c"];
@@ -1090,36 +1241,61 @@ const Avatar = (() => {
   const BASE = { K: "#1f1a24", w: "#ffffff", E: "#1f1a24", P: "#ff7a9a", O: "#ff9a3c", o: "#d9631e", F: "#ff9a3c", f: "#d9631e", R: "#e53b3b", r: "#a91f2c",
     B: "#3b82f6", b: "#1d4ed8", V: "#8b5cf6", v: "#6d28d9", N: "#22c55e", n: "#15803d", Z: "#ffcc33", z: "#c98a00", X: "#22222b", x: "#4b5563",
     M: "#9aa4b2", m: "#d5dbe3", C: "#6ec6ff", c: "#a8dcff", U: "#cfeeff", u: "#ffffff", W: "#b07a4f", H: "#7b4f2c", h: "#f2e2c4", D: "#1e2a5a", d: "#141c3d", I: "#ff4fa3" };
+  SPR.duck_bg = SPR.bg; SPR.agent_bg = SPR.bg;     // separate names so each avatar's background can be redrawn on its own
   const DUCK = { "d-classic": ["#ffd84a", "#e8a817", "#fff1a6"], "d-white": ["#f6f7f9", "#c3c9d4", "#ffffff"],
     "d-mallard": ["#b18f6c", "#7d6047", "#d1b597", ["#2fa36b", "#176840", "#5fd394"]], "d-midnight": ["#4a4e63", "#2a2c38", "#6b7090"],
     "d-golden": ["#ffc933", "#d18c00", "#fff0a3"] };
   const tone = (hex, f) => "#" + [1, 3, 5].map(i => Math.max(0, Math.min(255, Math.round(parseInt(hex.slice(i, i + 2), 16) * f))).toString(16).padStart(2, "0")).join("");
 
-  // Stack layers into one 32x32 grid, then draw each row as merged runs (crisp, tiny SVG)
+  // ---------- Your own art (32x32 PNGs from the Workshop), layered in place of built-in sprites ----------
+  let ART = { replace: {}, base: {} };
+  const CUSTOM_IDS = new Set();
+  function setCustom(list, urls) {
+    for (let i = ITEMS.length - 1; i >= 0; i--) if (CUSTOM_IDS.has(ITEMS[i].id)) { delete BY_ID[ITEMS[i].id]; ITEMS.splice(i, 1); }
+    CUSTOM_IDS.clear(); ART = { replace: {}, base: {} };
+    (list || []).forEach(c => {
+      const url = urls[c.id]; if (!url) return;
+      if (c.kind === "base") { ART.base[c.av] = url; return; }
+      if (c.kind === "layer") { ART.replace[c.target] = url; return; }
+      if (c.kind === "new") { const it = { id: c.id, av: c.av, slot: c.slot, name: c.name || "My item", price: Math.max(0, c.price | 0), custom: true }; ITEMS.push(it); BY_ID[it.id] = it; CUSTOM_IDS.add(it.id); }
+      ART.replace[c.kind === "new" ? c.id : c.target] = url;
+    });
+  }
+  const artFor = id => ART.replace[id];
+
+  // Stack layers: built-in sprites become crisp 32x32 runs, your art goes in as full-size images in the same frame
   function compose(names, pal, attrs) {
-    const grid = Array.from({ length: 32 }, () => new Array(32).fill(null));
+    let out = "", grid = null;
+    const flush = () => {
+      if (!grid) return;
+      grid.forEach((row, y) => {
+        let x = 0;
+        while (x < 32) {
+          const c = row[x];
+          if (!c) { x++; continue; }
+          let x2 = x; while (x2 + 1 < 32 && row[x2 + 1] === c) x2++;
+          out += `<rect x="${x}" y="${y}" width="${x2 - x + 1}" height="1" fill="${c}"/>`;
+          x = x2 + 1;
+        }
+      });
+      grid = null;
+    };
     names.forEach(n => {
+      const img = typeof n === "object" ? n.img : ART.replace[n];
+      if (img) { flush(); out += `<image href="${img}" x="0" y="0" width="32" height="32" preserveAspectRatio="none" style="image-rendering:pixelated"/>`; return; }
       const rows = SPR[n]; if (!rows) return;
+      grid = grid || Array.from({ length: 32 }, () => new Array(32).fill(null));
       rows.forEach((row, y) => { for (let x = 0; x < row.length; x++) { const ch = row[x]; if (ch !== ".") grid[y][x] = pal[ch] || "#f0f"; } });
     });
-    let out = "";
-    grid.forEach((row, y) => {
-      let x = 0;
-      while (x < 32) {
-        const c = row[x];
-        if (!c) { x++; continue; }
-        let x2 = x; while (x2 + 1 < 32 && row[x2 + 1] === c) x2++;
-        out += `<rect x="${x}" y="${y}" width="${x2 - x + 1}" height="1" fill="${c}"/>`;
-        x = x2 + 1;
-      }
-    });
+    flush();
     return `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" ${attrs || ""}>${out}</svg>`;
   }
   function duck(eq, attrs) {
     const c = DUCK[eq["duck.color"]] || DUCK["d-classic"], hd = c[3] || c;
     const pal = { ...BASE, Y: c[0], S: c[1], L: c[2], G: hd[0], g: hd[1], j: hd[2] };
-    const L = ["bg", "duck_wings", "duck_body", "duck_head", "duck_face"];
-    if (eq["duck.color"] === "d-golden") L.push("duck_shine");
+    const colorArt = artFor(eq["duck.color"] || "d-classic");
+    const L = colorArt ? [{ img: colorArt }] : ART.base.duck ? ["duck_bg", { img: ART.base.duck }] : ["duck_bg", "duck_wings", "duck_body", "duck_head", "duck_face"];
+    if (!colorArt && eq["duck.color"] === "d-golden") L.push("duck_shine");
     ["duck.neck", "duck.eyes", "duck.hat"].forEach(k => { if (eq[k]) L.push(eq[k]); });
     return compose(L, pal, attrs);
   }
@@ -1127,20 +1303,22 @@ const Avatar = (() => {
     if (look.photo) return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" ${attrs || ""}><image href="${look.photo}" x="0" y="0" width="200" height="200" preserveAspectRatio="xMidYMid slice"/></svg>`;
     const skin = SKINS[look.skin] || SKINS[2], hc = HAIR_COLORS[look.hairColor] || HAIR_COLORS[0], hair = HAIR_STYLES.includes(look.hair) ? look.hair : "short";
     const pal = { ...BASE, T: skin, t: tone(skin, .82), L: tone(skin, 1.15), A: hc, a: look.hairColor ? tone(hc, .7) : "#3a302a" };
-    const L = ["bg"]; if (hair === "long") L.push("hair_longback");
-    L.push("ag_neck", eq["agent.outfit"] || "a-tee", "ag_head", "ag_face", "ag_brows", "hair_" + hair);
+    let L;
+    if (ART.base.agent) L = [{ img: ART.base.agent }, eq["agent.outfit"] || "a-tee"];       // your own agent body replaces skin/hair choices
+    else { L = ["agent_bg"]; if (hair === "long") L.push("hair_longback"); L.push("ag_neck", eq["agent.outfit"] || "a-tee", "ag_head", "ag_face", "ag_brows", "hair_" + hair); }
     ["agent.eyes", "agent.head", "agent.neck"].forEach(k => { if (eq[k]) L.push(eq[k]); });
     return compose(L, pal, attrs);
   }
   function hq(eq, attrs) {
     const st = (BY_ID[eq["hq.stage"]] || BY_ID["h-table"]).stage;
-    const L = ["hq" + st]; ["hq.plant", "hq.trophy", "hq.neon"].forEach(k => { if (eq[k]) L.push(eq[k]); });
+    const stArt = artFor(eq["hq.stage"] || "h-table");
+    const L = [stArt ? { img: stArt } : "hq" + st]; ["hq.plant", "hq.trophy", "hq.neon", "hq.decor"].forEach(k => { if (eq[k]) L.push(eq[k]); });
     return compose(L, BASE, attrs);
   }
   function render(av, eq, look, attrs) {
     return av === "agent" ? agent(eq, look || {}, attrs) : av === "hq" ? hq(eq, attrs) : duck(eq, attrs);
   }
-  return { ITEMS, BY_ID, DEFAULTS, SLOT_NAMES, SKINS, HAIR_COLORS, HAIR_STYLES, render };
+  return { ITEMS, BY_ID, DEFAULTS, SLOT_NAMES, SKINS, HAIR_COLORS, HAIR_STYLES, render, setCustom, hasBase: av => !!ART.base[av] };
 })();
 </script>
 <script>
@@ -1353,6 +1531,11 @@ const Avatar = (() => {
         best = Math.max(best, run); prev = ts;
       });
     const todayTiers = new Set(live.filter(e => dayKey(e.t) === dayKey(Date.now())).map(e => e.tier));
+    const tierCounts = {}, tierWins = {}, outcomes = {}, callDays = new Map(), winDays = new Map(), moneyDays = new Map();
+    let maxCombo = 0, night = false, early = false, weekend = false, persistWin = false, firstTryWin = false, trashed = 0;
+    const when = ts => { const dt = new Date(ts), h = dt.getHours(); if (h >= 22 || h < 4) night = true; if (h >= 4 && h < 7) early = true; if (dt.getDay() === 0 || dt.getDay() === 6) weekend = true; };
+    live.forEach(e => { tierCounts[e.tier] = (tierCounts[e.tier] || 0) + 1; maxCombo = Math.max(maxCombo, comboShown(e.combo)); when(e.t); });
+    const maxEntriesDay = Math.max(0, ...perDay.values());
     let paidCalls = 0, winBread = 0;
     let workPts = 0, calls = 0, wins = 0, seniorWins = 0, onTime = 0, due = 0, callsToday = 0, secured = 0, securedToday = 0, bestDeal = 0;
     const now = Date.now(), tk = dayKey(now);
@@ -1365,14 +1548,30 @@ const Avatar = (() => {
       if (sc.won) { wins++; if (e.tier === "SENIOR") seniorWins++; }
       if (sc.status === "callback" && sc.cb <= now) due++;
       callsToday += w.events.filter(x => x.o !== "dnc" && dayKey(x.t) === tk).length;
+      w.events.forEach(x => {
+        outcomes[x.o] = (outcomes[x.o] || 0) + 1;
+        if (x.vm || x.o === "cb_voicemail") outcomes.vm_left = (outcomes.vm_left || 0) + 1;
+        if (x.o !== "dnc") { const k = dayKey(x.t); callDays.set(k, (callDays.get(k) || 0) + 1); when(x.t); }
+      });
+      if (sc.status === "hidden") trashed++;
       const win = w.events.find(x => x.o === "success");
+      if (win && sc.won) {
+        tierWins[e.tier] = (tierWins[e.tier] || 0) + 1;
+        const k = dayKey(win.t); winDays.set(k, (winDays.get(k) || 0) + 1);
+        if (win.amt) moneyDays.set(k, (moneyDays.get(k) || 0) + win.amt);
+        const before = w.events.slice(0, w.events.indexOf(win)).filter(x => x.o !== "dnc").length;
+        if (before >= 5) persistWin = true;
+        if (before === 0) firstTryWin = true;
+      }
       if (win && sc.won && win.amt) { secured += win.amt; bestDeal = Math.max(bestDeal, win.amt); if (dayKey(win.t) === tk) securedToday += win.amt; }
     }
     const total = Math.max(0, xp + workPts);
     const metDays = new Set([...perDay.keys()].filter(realMet));
-    const breadEarned = live.length * BREAD.entry + paidCalls * BREAD.call + winBread + metDays.size * BREAD.goalDay + Object.keys(ach).length * BREAD.achievement;
+    const breadEarned = live.length * BREAD.entry + paidCalls * BREAD.call + winBread + metDays.size * BREAD.goalDay + Object.keys(ach).reduce((a, id) => a + achReward(id), 0);
     const breadSpent = (bread.spent || []).reduce((a, x) => a + (x.price || 0), 0);
-    return { bread: breadEarned - breadSpent, breadEarned, breadSpent, metDays, xp: total, addXp: xp, workPts, calls, wins, seniorWins, onTime, due, callsToday, secured, securedToday, bestDeal,
+    return { tierCounts, tierWins, outcomes, maxCombo, night, early, weekend, persistWin, firstTryWin, trashed, maxEntriesDay,
+             maxCallsDay: Math.max(0, ...callDays.values()), maxWinsDay: Math.max(0, ...winDays.values()), maxSecuredDay: Math.max(0, ...moneyDays.values()),
+             bread: breadEarned - breadSpent, breadEarned, breadSpent, metDays, xp: total, addXp: xp, workPts, calls, wins, seniorWins, onTime, due, callsToday, secured, securedToday, bestDeal,
              entries: live.length, live, today, goal: g, streak, best, todayTiers, ...levelFor(total) };
   }
 
@@ -1394,29 +1593,129 @@ const Avatar = (() => {
     return { xp, full, combo, fp };
   }
 
+  // ---------- Achievements: tier sets the Bread reward; val(s) is progress toward goal ----------
+  var ACH_R = {};
+  const TIER_R = { bronze: 25, silver: 50, gold: 100, legend: 250 };
+  const ACH_CATS = ["Leads", "Ranks", "Calls", "Wins", "Money", "Consistency", "Progress", "Collection", "Tools", "Just for fun"];
+  const A = (id, n, d, cat, tier, goal, val) => ({ id, n, d, cat, tier, goal, val, ok: s => val(s) >= goal });
+  const tc = t => s => s.tierCounts[t] || 0, tw = t => s => s.tierWins[t] || 0;
   const ACHIEVEMENTS = [
-    { id: "first",    n: "First Entry",   d: "Add your first entry",            ok: s => s.entries >= 1 },
-    { id: "ten",      n: "Warmed Up",     d: "10 entries in your notes",        ok: s => s.entries >= 10 },
-    { id: "hundred",  n: "Century",       d: "100 entries in your notes",       ok: s => s.entries >= 100 },
-    { id: "fivehund", n: "Archivist",     d: "500 entries in your notes",       ok: s => s.entries >= 500 },
-    { id: "bigfish",  n: "Big Fish",      d: "Secure $10,000+ in one deal",     ok: s => s.bestDeal >= 10000 },
-    { id: "whale",    n: "Whale",         d: "Secure $50,000+ in one deal",     ok: s => s.bestDeal >= 50000 },
-    { id: "combo5",   n: "On a Roll",     d: "Reach a x5 combo",                ok: (s, e) => !!e && comboShown(e.combo) >= 5 },
-    { id: "roster",   n: "Full Roster",   d: "All 5 ranks in one day",          ok: s => ["UNDERGRAD","FRESHMAN","SOPHOMORE","JUNIOR","SENIOR"].every(t => s.todayTiers.has(t)) },
-    { id: "goal",     n: "Goal Getter",   d: "Hit your daily goal",             ok: s => s.today >= s.goal },
-    { id: "streak3",  n: "Heating Up",    d: "3-day goal streak",               ok: s => s.streak >= 3 },
-    { id: "streak7",  n: "On Fire",       d: "7-day goal streak",               ok: s => s.streak >= 7 },
-    { id: "lvl5",     n: "Level 5",       d: "Reach level 5",                   ok: s => s.level >= 5 },
-    { id: "lvl10",    n: "Level 10",      d: "Reach level 10",                  ok: s => s.level >= 10 },
-    { id: "win1",     n: "First Win",     d: "Your first successful call",      ok: s => s.wins >= 1 },
-    { id: "win10",    n: "Closer",        d: "10 successful calls",             ok: s => s.wins >= 10 },
-    { id: "seniorwin",n: "Senior Closer", d: "A success with a Senior",         ok: s => s.seniorWins >= 1 },
-    { id: "dial50",   n: "Dialer",        d: "Log 50 calls",                    ok: s => s.calls >= 50 },
-    { id: "ontime5",  n: "Right On Time", d: "5 call backs made on time",       ok: s => s.onTime >= 5 },
+    // Leads
+    A("first", "First Entry", "Add your first entry", "Leads", "bronze", 1, s => s.entries),
+    A("ten", "Warmed Up", "10 entries in your notes", "Leads", "bronze", 10, s => s.entries),
+    A("lead25", "Quarter Stack", "25 entries", "Leads", "bronze", 25, s => s.entries),
+    A("lead50", "Half Century", "50 entries", "Leads", "silver", 50, s => s.entries),
+    A("hundred", "Century", "100 entries", "Leads", "silver", 100, s => s.entries),
+    A("lead250", "Big Board", "250 entries", "Leads", "gold", 250, s => s.entries),
+    A("fivehund", "Archivist", "500 entries", "Leads", "gold", 500, s => s.entries),
+    A("lead1k", "Rolodex Royalty", "1,000 entries", "Leads", "legend", 1000, s => s.entries),
+    A("lead2500", "Lead Legend", "2,500 entries", "Leads", "legend", 2500, s => s.entries),
+    // Ranks
+    A("roster", "Full Roster", "All 5 ranks added in one day", "Ranks", "silver", 5, s => s.todayTiers.size >= 5 ? 5 : ["UNDERGRAD","FRESHMAN","SOPHOMORE","JUNIOR","SENIOR"].filter(t => s.todayTiers.has(t)).length),
+    A("rk-ug", "Campus Tour", "10 Undergrad entries", "Ranks", "bronze", 10, tc("UNDERGRAD")),
+    A("rk-fr", "Fresh Faces", "25 Freshman entries", "Ranks", "bronze", 25, tc("FRESHMAN")),
+    A("rk-so", "Second Year", "25 Sophomore entries", "Ranks", "bronze", 25, tc("SOPHOMORE")),
+    A("rk-jr", "Upperclassman", "25 Junior entries", "Ranks", "silver", 25, tc("JUNIOR")),
+    A("rk-sr", "Senior Class", "25 Senior entries", "Ranks", "silver", 25, tc("SENIOR")),
+    A("rk-sr100", "Valedictorian", "100 Senior entries", "Ranks", "gold", 100, tc("SENIOR")),
+    // Calls
+    A("call1", "Dial Tone", "Log your first call", "Calls", "bronze", 1, s => s.calls),
+    A("call10", "Warm Line", "Log 10 calls", "Calls", "bronze", 10, s => s.calls),
+    A("dial50", "Dialer", "Log 50 calls", "Calls", "silver", 50, s => s.calls),
+    A("call100", "Hotline", "Log 100 calls", "Calls", "silver", 100, s => s.calls),
+    A("call250", "Switchboard", "Log 250 calls", "Calls", "gold", 250, s => s.calls),
+    A("call500", "Call Center", "Log 500 calls", "Calls", "gold", 500, s => s.calls),
+    A("call1k", "Thousand Dials", "Log 1,000 calls", "Calls", "legend", 1000, s => s.calls),
+    A("cday25", "Busy Signal", "25 calls in one day", "Calls", "silver", 25, s => s.maxCallsDay),
+    A("cday50", "Phone Marathon", "50 calls in one day", "Calls", "gold", 50, s => s.maxCallsDay),
+    A("cday100", "Iron Ear", "100 calls in one day", "Calls", "legend", 100, s => s.maxCallsDay),
+    A("na50", "Ring Ring", "50 No answers logged", "Calls", "bronze", 50, s => s.outcomes.no_answer || 0),
+    A("vmleft25", "After the Beep", "Leave 25 voicemails", "Calls", "bronze", 25, s => s.outcomes.vm_left || 0),
+    A("vmleft100", "Message Machine", "Leave 100 voicemails", "Calls", "silver", 100, s => s.outcomes.vm_left || 0),
+    A("vm25", "Beep Collector", "25 Straight to VM logged", "Calls", "bronze", 25, s => s.outcomes.voicemail || 0),
+    A("cb10", "Calendar Keeper", "Schedule 10 call backs", "Calls", "silver", 10, s => (s.outcomes.cb_voicemail || 0) + (s.outcomes.cb_answered || 0)),
+    A("ontime5", "Right On Time", "5 call backs made on time", "Calls", "silver", 5, s => s.onTime),
+    A("ontime25", "Clockwork", "25 call backs made on time", "Calls", "gold", 25, s => s.onTime),
+    // Wins
+    A("win1", "First Win", "Your first successful call", "Wins", "silver", 1, s => s.wins),
+    A("win5", "Five Star", "5 successful calls", "Wins", "silver", 5, s => s.wins),
+    A("win10", "Closer", "10 successful calls", "Wins", "gold", 10, s => s.wins),
+    A("win25", "Deal Maker", "25 successful calls", "Wins", "gold", 25, s => s.wins),
+    A("win50", "Rainmaker", "50 successful calls", "Wins", "legend", 50, s => s.wins),
+    A("win100", "Hall of Fame", "100 successful calls", "Wins", "legend", 100, s => s.wins),
+    A("seniorwin", "Senior Closer", "A success with a Senior", "Wins", "silver", 1, s => s.seniorWins),
+    A("srwin10", "Senior Specialist", "10 successes with Seniors", "Wins", "gold", 10, s => s.seniorWins),
+    A("ugwin", "Rookie Card", "A success with an Undergrad", "Wins", "bronze", 1, tw("UNDERGRAD")),
+    A("slam", "Grand Slam", "A success in all 5 ranks", "Wins", "gold", 5, s => ["UNDERGRAD","FRESHMAN","SOPHOMORE","JUNIOR","SENIOR"].filter(t => s.tierWins[t]).length),
+    A("winday3", "Hat Trick", "3 successes in one day", "Wins", "gold", 3, s => s.maxWinsDay),
+    // Money
+    A("deal1k", "Stack Starter", "Secure $1,000+ in one deal", "Money", "bronze", 1000, s => s.bestDeal),
+    A("bigfish", "Big Fish", "Secure $10,000+ in one deal", "Money", "gold", 10000, s => s.bestDeal),
+    A("whale", "Whale", "Secure $50,000+ in one deal", "Money", "legend", 50000, s => s.bestDeal),
+    A("tot1k", "First Grand", "$1,000 secured in total", "Money", "bronze", 1000, s => s.secured),
+    A("tot10k", "Five Figures", "$10,000 secured in total", "Money", "silver", 10000, s => s.secured),
+    A("tot50k", "Money Moves", "$50,000 secured in total", "Money", "gold", 50000, s => s.secured),
+    A("tot100k", "Six Figures", "$100,000 secured in total", "Money", "gold", 100000, s => s.secured),
+    A("tot250k", "Quarter Mil", "$250,000 secured in total", "Money", "legend", 250000, s => s.secured),
+    A("tot1m", "Millionaire Maker", "$1,000,000 secured in total", "Money", "legend", 1000000, s => s.secured),
+    A("payday", "Payday", "$5,000 secured in one day", "Money", "silver", 5000, s => s.maxSecuredDay),
+    A("jackpot", "Jackpot Day", "$25,000 secured in one day", "Money", "gold", 25000, s => s.maxSecuredDay),
+    // Consistency
+    A("goal", "Goal Getter", "Hit your daily goal", "Consistency", "bronze", 1, s => s.metDays.size + (s.today >= s.goal ? 1 : 0)),
+    A("goal10", "Consistent", "Hit your goal on 10 days", "Consistency", "silver", 10, s => s.metDays.size),
+    A("goal50", "Reliable", "Hit your goal on 50 days", "Consistency", "gold", 50, s => s.metDays.size),
+    A("double", "Double Up", "Twice your daily goal in one day", "Consistency", "silver", 2, s => s.goal ? s.maxEntriesDay / s.goal : 0),
+    A("eday100", "Century Day", "100 entries in one day", "Consistency", "gold", 100, s => s.maxEntriesDay),
+    A("streak3", "Heating Up", "3-day goal streak", "Consistency", "bronze", 3, s => Math.max(s.streak, s.best)),
+    A("streak7", "On Fire", "7-day goal streak", "Consistency", "silver", 7, s => Math.max(s.streak, s.best)),
+    A("streak14", "Fortnight", "14-day goal streak", "Consistency", "gold", 14, s => Math.max(s.streak, s.best)),
+    A("streak30", "Iron Duck", "30-day goal streak", "Consistency", "legend", 30, s => Math.max(s.streak, s.best)),
+    A("combo5", "On a Roll", "Reach a x5 combo", "Consistency", "silver", 5, s => s.maxCombo),
+    A("combo10", "Unstoppable", "Reach a x10 combo", "Consistency", "gold", 10, s => s.maxCombo),
+    // Progress
+    A("lvl5", "Level 5", "Reach level 5", "Progress", "bronze", 5, s => s.level),
+    A("lvl10", "Level 10", "Reach level 10", "Progress", "silver", 10, s => s.level),
+    A("lvl20", "Veteran", "Reach level 20", "Progress", "gold", 20, s => s.level),
+    A("lvl30", "Elite", "Reach level 30", "Progress", "gold", 30, s => s.level),
+    A("lvl50", "Legendary", "Reach level 50", "Progress", "legend", 50, s => s.level),
+    A("ach25", "Trophy Case", "Unlock 25 achievements", "Progress", "silver", 25, () => Object.keys(ach).length),
+    A("ach50", "Trophy Room", "Unlock 50 achievements", "Progress", "gold", 50, () => Object.keys(ach).length),
+    // Collection
+    A("bread500", "Bakery", "Earn 500 Bread", "Collection", "bronze", 500, s => s.breadEarned),
+    A("bread2500", "Bread Baron", "Earn 2,500 Bread", "Collection", "silver", 2500, s => s.breadEarned),
+    A("bread10k", "Bread Tycoon", "Earn 10,000 Bread", "Collection", "gold", 10000, s => s.breadEarned),
+    A("shop1", "Shopper", "Buy your first item", "Collection", "bronze", 1, () => Object.keys(bread.owned || {}).length),
+    A("shop10", "Collector", "Own 10 items", "Collection", "silver", 10, () => Object.keys(bread.owned || {}).length),
+    A("shop25", "Hoarder", "Own 25 items", "Collection", "gold", 25, () => Object.keys(bread.owned || {}).length),
+    A("hq3", "Corner Office", "Upgrade your HQ to the Corner Office", "Collection", "silver", 3, () => hqStage()),
+    A("hq6", "Top of the Tower", "Build Duck Tower", "Collection", "legend", 6, () => hqStage()),
+    A("golden", "Golden Duck", "Own the Golden Duck", "Collection", "gold", 1, () => bread.owned && bread.owned["d-golden"] ? 1 : 0),
+    // Tools
+    A("prof10", "Profile Pro", "10 saved TruePeopleSearch profiles", "Tools", "bronze", 10, () => Object.keys(profiles).length),
+    A("prof100", "Dossier Desk", "100 saved profiles", "Tools", "silver", 100, () => Object.keys(profiles).length),
+    A("swing1", "First Swing", "Swing a lead to a contact", "Tools", "bronze", 1, () => swUses()),
+    A("swing25", "Smooth Swing", "Swing 25 leads", "Tools", "silver", 25, () => swUses()),
+    A("notes5", "Organizer", "Have 5 notes", "Tools", "bronze", 5, () => notes.length),
+    A("trash1", "Spring Cleaning", "Move someone to the trash", "Tools", "bronze", 1, s => s.trashed),
+    // Just for fun
+    A("night", "Night Owl", "Work between 10 PM and 4 AM", "Just for fun", "bronze", 1, s => s.night ? 1 : 0),
+    A("early", "Early Bird", "Work before 7 AM", "Just for fun", "bronze", 1, s => s.early ? 1 : 0),
+    A("weekend", "Weekend Warrior", "Work on a Saturday or Sunday", "Just for fun", "bronze", 1, s => s.weekend ? 1 : 0),
+    A("persist", "Never Give Up", "Win someone after 5+ calls", "Just for fun", "gold", 1, s => s.persistWin ? 1 : 0),
+    A("firsttry", "First Try", "Win on the very first call", "Just for fun", "silver", 1, s => s.firstTryWin ? 1 : 0),
   ];
+  ACHIEVEMENTS.forEach(a => ACH_R[a.id] = TIER_R[a.tier]);
+  function hqStage() { const it = Avatar.BY_ID[(bread.equip || {})["hq.stage"]]; let st = it ? it.stage : 0; Object.keys(bread.owned || {}).forEach(id => { const x = Avatar.BY_ID[id]; if (x && x.slot === "stage") st = Math.max(st, x.stage); }); return st; }
+  function swUses() { try { return (typeof swContacts !== "undefined" ? swContacts : []).reduce((a, c) => a + (c.uses || 0), 0); } catch { return 0; } }
+  const achReward = id => (ACH_R && ACH_R[id]) || BREAD.achievement;
   function checkAchievements(s, ev) {
-    const fresh = ACHIEVEMENTS.filter(a => !ach[a.id] && a.ok(s, ev));
-    fresh.forEach(a => ach[a.id] = Date.now());
+    const fresh = [];
+    for (let round = 0; round < 4; round++) {
+      const add = ACHIEVEMENTS.filter(a => !ach[a.id] && a.ok(s, ev));
+      if (!add.length) break;
+      add.forEach(a => { ach[a.id] = Date.now(); fresh.push(a); });
+      s = stats();
+    }
     if (fresh.length) saveAch();
     return fresh;
   }
@@ -1456,7 +1755,8 @@ const Avatar = (() => {
       delay += 2800;
     }
     if (before.today < before.goal && after.today >= after.goal) { setTimeout(() => toast(`Daily goal hit: ${after.goal} entries`), delay); delay += 2200; }
-    unlocked.forEach(a => { setTimeout(() => { toast(`★ Achievement: ${a.n}`); buzz(30); }, delay); delay += 2200; });
+    if (unlocked.length > 2) setTimeout(() => { toast(`★ ${unlocked.length} achievements unlocked! +${unlocked.reduce((x, a) => x + achReward(a.id), 0)} Bread`); buzz([30, 40, 30]); }, delay);
+    else unlocked.forEach(a => { setTimeout(() => { toast(`★ Achievement: ${a.n}  +${achReward(a.id)} Bread`); buzz(30); }, delay); delay += 2200; });
   }
   $("lvlUp").onclick = () => $("lvlUp").hidden = true;
 
@@ -1504,18 +1804,13 @@ const Avatar = (() => {
     if (typeof renderSync === "function") renderSync();
     $("stLevel").textContent = `Level ${s.level}`;
     $("stBar").style.width = (100 * s.into / s.need).toFixed(1) + "%";
-    $("stXp").textContent = `${s.into} / ${s.need} XP to level ${s.level + 1}. ${s.xp} XP total, ${s.entries} entries.`;
-    $("stToday").textContent = s.today;
-    $("stTodaySub").textContent = s.today >= s.goal ? `Goal of ${s.goal} reached` : `${s.goal - s.today} to go (goal ${s.goal})`;
+    $("stXp").textContent = `${s.into.toLocaleString()} / ${s.need.toLocaleString()} XP to level ${s.level + 1}`;
     $("stStreak").textContent = s.streak;
-    $("stBest").textContent = `days. Best: ${s.best}`;
+    $("stBest").textContent = `day streak${s.best ? `, best ${s.best}` : ""}`;
     if (document.activeElement !== $("goalIn")) $("goalIn").value = s.goal;
-    $("stCallsToday").textContent = s.callsToday;
-    $("stWins").textContent = s.wins;
-    $("stSecToday").textContent = money(s.securedToday);
-    $("stSec").textContent = money(s.secured);
-    $("stBestDeal").textContent = s.bestDeal ? `secured total. Best deal ${money(s.bestDeal)}` : "secured total";
-    $("stWinRate").textContent = s.calls ? `successes (${Math.round(100 * s.wins / s.calls)}% of ${s.calls} calls)` : "successes";
+    document.querySelectorAll("#stSeg button").forEach(b => b.classList.toggle("on", b.dataset.v === stView));
+    $("stAct").hidden = stView !== "act"; $("stTro").hidden = stView !== "tro"; $("stSet").hidden = stView !== "set";
+    if (stView === "act") renderActivity(s);
     const pt = $("stPoints"); pt.innerHTML = "";
     const row = (a, b, cls) => { const x = document.createElement("span"); x.textContent = a; if (cls) x.className = cls; pt.appendChild(x); if (b !== undefined && cls !== "h") { const y = document.createElement("b"); y.textContent = b; pt.appendChild(y); } };
     row("Adding an entry", undefined, "h");
@@ -1529,24 +1824,244 @@ const Avatar = (() => {
     Ranking.TIER_TABLE.forEach(t => row(t.label, `x${RANK_MULT[t.id]}`));
     row("Amount secured (multiplies success points)", undefined, "h");
     AMOUNT_TIERS.forEach(a => row(a.label, `x${a.mult}`));
-    const all = breakdown(notes.map(n => n.body.trim()).filter(Boolean).join("\n\n"));
-    const box = $("stTiers"); box.innerHTML = "";
-    Ranking.GROUPS.forEach(g => {
-      const row = document.createElement("div"); row.className = "trow t-" + g;
-      const chip = document.createElement("span"); setChip(chip, g, Ranking.groupLabel(g));
-      const n = document.createElement("b"); n.textContent = all.counts[g];
-      const bar = document.createElement("span"); bar.className = "bar";
-      const fill = document.createElement("i"); fill.style.width = all.total ? (100 * all.counts[g] / all.total) + "%" : "0";
-      bar.appendChild(fill); row.append(chip, n, bar); box.appendChild(row);
-    });
     const achs = $("stAchs"); achs.innerHTML = "";
-    ACHIEVEMENTS.forEach(a => {
-      const d = document.createElement("div"); d.className = "ach" + (ach[a.id] ? " on" : "");
-      const n = document.createElement("div"); n.className = "n"; n.textContent = a.n;
-      const dd = document.createElement("div"); dd.className = "d"; dd.textContent = a.d;
-      d.append(n, dd); achs.appendChild(d);
+    const got = ACHIEVEMENTS.filter(a => ach[a.id]).length;
+    $("achCount").textContent = `${got} / ${ACHIEVEMENTS.length}`;
+    ACH_CATS.forEach(cat => {
+      const list = ACHIEVEMENTS.filter(a => a.cat === cat); if (!list.length) return;
+      const done = list.filter(a => ach[a.id]).length;
+      const det = document.createElement("details"); det.className = "achGrp"; det.open = openCats.has(cat);
+      det.addEventListener("toggle", () => det.open ? openCats.add(cat) : openCats.delete(cat));
+      const sum = document.createElement("summary"); sum.innerHTML = `<span></span><b>${done} / ${list.length}</b>`; sum.firstChild.textContent = cat;
+      const grid = document.createElement("div"); grid.className = "achs";
+      list.forEach(a => {
+        const on = !!ach[a.id], cur = Math.min(a.goal, Math.max(0, a.val(s) || 0));
+        const d = document.createElement("div"); d.className = "ach t-" + a.tier + (on ? " on" : "");
+        const n = document.createElement("div"); n.className = "n"; n.textContent = a.n;
+        const dd = document.createElement("div"); dd.className = "d"; dd.textContent = a.d;
+        const ft = document.createElement("div"); ft.className = "ft";
+        const rw = document.createElement("span"); rw.className = "rw"; rw.textContent = a.tier[0].toUpperCase() + a.tier.slice(1) + "  🍞 " + achReward(a.id);
+        ft.appendChild(rw);
+        d.append(n, dd, ft);
+        if (!on && a.goal > 1) {
+          const bar = document.createElement("div"); bar.className = "bar"; const i = document.createElement("i"); i.style.width = (100 * cur / a.goal) + "%"; bar.appendChild(i);
+          const pc = document.createElement("span"); pc.className = "pc"; pc.textContent = `${Math.floor(cur).toLocaleString()} / ${a.goal.toLocaleString()}`;
+          ft.appendChild(pc); d.appendChild(bar);
+        }
+        grid.appendChild(d);
+      });
+      det.append(sum, grid); achs.appendChild(det);
     });
   }
+  const openCats = new Set();
+
+  /* ---------- Stats > Activity: Today / Week / Month / Year / All time ---------- */
+  let stView = "act", perKind = "day", perOff = 0, chMetric = "calls", chSel = -1;
+  const MS_DAY = 864e5;
+  const fmtD = (d, o) => d.toLocaleDateString([], o);
+  function periodRange(kind, off) {
+    const now = new Date();
+    if (kind === "all") return { a: 0, b: Infinity, label: "All time", sub: "" };
+    let a = new Date(now), b;
+    a.setHours(0, 0, 0, 0);
+    if (kind === "day") {
+      a.setDate(a.getDate() + off); b = new Date(a); b.setDate(b.getDate() + 1);
+      return { a: +a, b: +b, label: off === 0 ? "Today" : off === -1 ? "Yesterday" : fmtD(a, { weekday: "long" }), sub: fmtD(a, { month: "long", day: "numeric", year: "numeric" }) };
+    }
+    if (kind === "week") {
+      a.setDate(a.getDate() - a.getDay() + off * 7); b = new Date(a); b.setDate(b.getDate() + 7);
+      const last = new Date(+b - MS_DAY);
+      return { a: +a, b: +b, label: off === 0 ? "This week" : off === -1 ? "Last week" : "Week of " + fmtD(a, { month: "short", day: "numeric" }),
+               sub: fmtD(a, { month: "short", day: "numeric" }) + " to " + fmtD(last, { month: "short", day: "numeric" }) };
+    }
+    if (kind === "month") {
+      a = new Date(now.getFullYear(), now.getMonth() + off, 1); b = new Date(a.getFullYear(), a.getMonth() + 1, 1);
+      return { a: +a, b: +b, label: off === 0 ? "This month" : off === -1 ? "Last month" : fmtD(a, { month: "long" }), sub: fmtD(a, { month: "long", year: "numeric" }) };
+    }
+    a = new Date(now.getFullYear() + off, 0, 1); b = new Date(a.getFullYear() + 1, 0, 1);
+    return { a: +a, b: +b, label: off === 0 ? "This year" : off === -1 ? "Last year" : String(a.getFullYear()), sub: String(a.getFullYear()) };
+  }
+
+  // Everything that happened, with timestamps, gathered once per render
+  function activityData(s) {
+    const entries = s.live.map(e => ({ t: e.t, xp: e.xp, tier: e.tier }));
+    const cards = noteEntries().map(e => ({ e, ev: (work[e.fp] && work[e.fp].events) || [] })).filter(c => c.ev.length);
+    let first = Date.now();
+    entries.forEach(e => first = Math.min(first, e.t));
+    cards.forEach(c => c.ev.forEach(x => first = Math.min(first, x.t)));
+    return { s, entries, cards, first };
+  }
+  function periodStats(D, a, b) {
+    const now = Date.now(), end = Math.min(b, now);
+    const r = { entries: 0, xp: 0, tiers: {}, calls: 0, out: {}, wins: 0, money: 0, best: 0, callDays: new Map() };
+    D.entries.forEach(e => { if (e.t >= a && e.t < b) { r.entries++; r.xp += e.xp; r.tiers[e.tier] = (r.tiers[e.tier] || 0) + 1; } });
+    D.cards.forEach(({ e, ev }) => {
+      ev.forEach(x => {
+        if (x.t < a || x.t >= b) return;
+        r.out[x.o] = (r.out[x.o] || 0) + 1;
+        if (x.o === "no_answer") { const k = x.vm ? "na_vm" : "na_plain"; r.out[k] = (r.out[k] || 0) + 1; }
+        if (x.o !== "dnc") { r.calls++; const k = dayKey(x.t); r.callDays.set(k, (r.callDays.get(k) || 0) + 1); }
+      });
+      const win = ev.find(x => x.o === "success");
+      if (win && win.t >= a && win.t < b) { r.wins++; r.money += win.amt || 0; r.best = Math.max(r.best, win.amt || 0); }
+      const hi = cardScore(ev.filter(x => x.t < b), e.tier, end).pts;
+      const lo = a > 0 ? cardScore(ev.filter(x => x.t < a), e.tier, a).pts : 0;
+      r.xp += hi - lo;
+    });
+    r.xp = Math.round(r.xp);
+    return r;
+  }
+
+  // Chart buckets for the period
+  function buckets(kind, a, b, D) {
+    const out = [];
+    if (kind === "day") for (let h = 0; h < 24; h++) out.push({ a: a + h * 36e5, b: a + (h + 1) * 36e5, tick: h % 6 === 0 ? (h === 0 ? "12a" : h < 12 ? h + "a" : h === 12 ? "12p" : (h - 12) + "p") : "", name: new Date(a + h * 36e5).toLocaleTimeString([], { hour: "numeric" }) });
+    else if (kind === "week") for (let i = 0; i < 7; i++) { const d = new Date(a); d.setDate(d.getDate() + i); const n = new Date(d); n.setDate(n.getDate() + 1); out.push({ a: +d, b: +n, tick: fmtD(d, { weekday: "narrow" }), name: fmtD(d, { weekday: "short", month: "short", day: "numeric" }) }); }
+    else if (kind === "month") { const d = new Date(a); while (+d < b) { const n = new Date(d); n.setDate(n.getDate() + 1); const day = d.getDate(); out.push({ a: +d, b: +n, tick: [1, 8, 15, 22, 29].includes(day) ? String(day) : "", name: fmtD(d, { weekday: "short", month: "short", day: "numeric" }) }); d.setDate(d.getDate() + 1); } }
+    else if (kind === "year") for (let m = 0; m < 12; m++) { const d = new Date(new Date(a).getFullYear(), m, 1), n = new Date(d.getFullYear(), m + 1, 1); out.push({ a: +d, b: +n, tick: fmtD(d, { month: "narrow" }), name: fmtD(d, { month: "long", year: "numeric" }) }); }
+    else {
+      const f = new Date(D.first), now = new Date();
+      const months = (now.getFullYear() - f.getFullYear()) * 12 + now.getMonth() - f.getMonth() + 1;
+      if (months > 36) for (let y = f.getFullYear(); y <= now.getFullYear(); y++) out.push({ a: +new Date(y, 0, 1), b: +new Date(y + 1, 0, 1), tick: String(y).slice(2), name: String(y) });
+      else for (let i = Math.max(0, months - Math.max(months, 6)); i < Math.max(months, 6); i++) {
+        const d = new Date(now.getFullYear(), now.getMonth() - Math.max(months, 6) + 1 + i, 1), n = new Date(d.getFullYear(), d.getMonth() + 1, 1);
+        out.push({ a: +d, b: +n, tick: d.getMonth() === 0 || i === 0 ? fmtD(d, { month: "short" }) + (d.getMonth() === 0 ? " " + String(d.getFullYear()).slice(2) : "") : "", name: fmtD(d, { month: "long", year: "numeric" }) });
+      }
+    }
+    return out;
+  }
+  function seriesValue(D, metric, a, b) {
+    if (metric === "entries") return D.entries.filter(e => e.t >= a && e.t < b).length;
+    let v = 0;
+    D.cards.forEach(({ ev }) => {
+      if (metric === "calls") ev.forEach(x => { if (x.o !== "dnc" && x.t >= a && x.t < b) v++; });
+      else { const w = ev.find(x => x.o === "success"); if (w && w.t >= a && w.t < b) v += metric === "wins" ? 1 : (w.amt || 0); }
+    });
+    return v;
+  }
+  const METRIC = { calls: ["call", "calls"], entries: ["entry", "entries"], wins: ["win", "wins"], money: ["", ""] };
+  const fmtMetric = (m, v) => m === "money" ? money(v) : `${v.toLocaleString()} ${METRIC[m][v === 1 ? 0 : 1]}`;
+
+  function delta(cur, prev, label) {
+    if (!prev && !cur) return null;
+    if (!prev) return { cls: "up", text: `▲ new vs ${label}` };
+    const p = Math.round(100 * (cur - prev) / prev);
+    if (p === 0) return { cls: "", text: `no change vs ${label}` };
+    return { cls: p > 0 ? "up" : "dn", text: `${p > 0 ? "▲" : "▼"} ${Math.abs(p)}% vs ${label}` };
+  }
+
+  function renderActivity(s) {
+    const D = activityData(s), R = periodRange(perKind, perOff);
+    const now = Date.now(), end = Math.min(R.b, now);
+    const P = periodStats(D, R.a, R.b);
+    // Compare with the same stretch of the previous period (so a half-finished week isn't compared to a full one)
+    let prev = null, cmp = "";
+    if (perKind !== "all") {
+      const PR = periodRange(perKind, perOff - 1);
+      const firstDay = new Date(D.first).setHours(0, 0, 0, 0);
+      if (PR.a + (end - R.a) > firstDay) prev = periodStats(D, PR.a, PR.a + (end - R.a));   // no comparison before your history starts
+      cmp = { day: perOff === 0 ? "yesterday" : "day before", week: perOff === 0 ? "last week" : "week before", month: perOff === 0 ? "last month" : "month before", year: perOff === 0 ? "last year" : "year before" }[perKind];
+    }
+    document.querySelectorAll("#perSeg button").forEach(b => b.classList.toggle("on", b.dataset.p === perKind));
+    $("perLabel").textContent = R.label; $("perSub").textContent = R.sub || (D.first < now ? "Since " + fmtD(new Date(D.first), { month: "long", day: "numeric", year: "numeric" }) : "");
+    $("perPrev").hidden = $("perNext").hidden = perKind === "all";
+    $("perPrev").disabled = perKind !== "all" && R.a <= new Date(D.first).setHours(0, 0, 0, 0) - (perKind === "day" ? 0 : 1);
+    $("perNext").disabled = perOff >= 0;
+
+    // days in the period so far, and goal days met
+    const dayList = [];
+    if (perKind === "all") { const d = new Date(D.first); d.setHours(12, 0, 0, 0); while (+d <= now) { dayList.push(dayKey(+d)); d.setDate(d.getDate() + 1); } }
+    else { const d = new Date(Math.max(R.a, new Date(D.first).setHours(0, 0, 0, 0))); d.setHours(12, 0, 0, 0); while (+d < end) { dayList.push(dayKey(+d)); d.setDate(d.getDate() + 1); } }
+    const goalDays = dayList.filter(k => s.metDays.has(k)).length, nDays = Math.max(1, dayList.length);
+
+    // ---- tiles ----
+    const tiles = $("perTiles"); tiles.innerHTML = "";
+    const tile = (k, v, sub, d, extra) => {
+      const x = el("div", "tile" + (extra && extra.wide ? " wide" : ""));
+      x.append(el("div", "k", k), el("div", "v", v));
+      if (sub) x.appendChild(el("div", "s", sub));
+      if (extra && extra.bar !== undefined) { const b = el("div", "bar"), i = document.createElement("i"); i.style.width = Math.min(100, extra.bar) + "%"; b.appendChild(i); x.appendChild(b); }
+      if (d) x.appendChild(el("div", "d " + d.cls, d.text));
+      tiles.appendChild(x);
+    };
+    const dl = (a, b) => prev ? delta(a, b, cmp) : null;
+    if (perKind === "day") {
+      tile("Entries", P.entries.toLocaleString(), P.entries >= s.goal ? `Goal of ${s.goal} reached` : `${s.goal - P.entries} to go of ${s.goal}`, dl(P.entries, prev && prev.entries), { bar: 100 * P.entries / s.goal });
+    } else {
+      tile("Entries", P.entries.toLocaleString(), `Goal hit ${goalDays} of ${nDays} day${nDays === 1 ? "" : "s"}`, dl(P.entries, prev && prev.entries));
+    }
+    tile("Calls", P.calls.toLocaleString(), perKind === "day" ? "" : `${(P.calls / nDays).toFixed(1)} per day`, dl(P.calls, prev && prev.calls));
+    tile("Successes", P.wins.toLocaleString(), P.calls ? `${Math.round(100 * P.wins / P.calls)}% of calls` : "", dl(P.wins, prev && prev.wins));
+    tile("Secured", money(P.money), P.best ? `Best deal ${money(P.best)}` : "", dl(P.money, prev && prev.money));
+    tile("XP earned", P.xp.toLocaleString(), "", dl(P.xp, prev && prev.xp));
+    if (perKind === "day") tile("Streak", `${s.streak} day${s.streak === 1 ? "" : "s"}`, s.best ? `Best ${s.best}` : "");
+    else {
+      let bk = "", bv = 0; P.callDays.forEach((v, k) => { if (v > bv) { bv = v; bk = k; } });
+      if (bk) { const [y, m, dd] = bk.split("-").map(Number); tile("Busiest day", fmtD(new Date(y, m - 1, dd), { month: "short", day: "numeric" }), `${bv} calls`); }
+      else tile("Busiest day", "None yet", "");
+    }
+
+    $("perNote").hidden = !(prev && perOff === 0);
+    // ---- chart ----
+    const B = buckets(perKind, R.a, R.b, D);
+    const vals = B.map(x => x.a > now ? null : seriesValue(D, chMetric, x.a, x.b));
+    const max = Math.max(0, ...vals.filter(v => v !== null));
+    const what = { day: "by hour", week: "by day", month: "by day", year: "by month", all: B.length && B[0].name.length === 4 ? "by year" : "by month" }[perKind];
+    $("chTitle").textContent = { calls: "Calls", entries: "Entries", wins: "Wins", money: "Secured" }[chMetric] + " " + what;
+    document.querySelectorAll("#chMetric button").forEach(b => b.classList.toggle("on", b.dataset.m === chMetric));
+    $("chMax").textContent = max ? (chMetric === "money" ? money(max) : max.toLocaleString()) : "";
+    const chart = $("chart"), axis = $("chAxis"); chart.innerHTML = ""; axis.innerHTML = "";
+    if (chSel >= B.length) chSel = -1;
+    const read = i => { const v = vals[i]; $("chRead").textContent = v === null ? `${B[i].name}: still to come` : `${B[i].name}: ${fmtMetric(chMetric, v)}`; };
+    B.forEach((bk, i) => {
+      const btn = el("button" , i === chSel ? "sel" : ""); btn.type = "button";
+      const v = vals[i];
+      btn.setAttribute("aria-label", v === null ? `${bk.name}, upcoming` : `${bk.name}, ${fmtMetric(chMetric, v)}`);
+      const bar = document.createElement("i");
+      bar.style.height = v && max ? Math.max(3, 100 * v / max) + "%" : "0";
+      btn.appendChild(bar);
+      btn.onclick = () => { chSel = i; chart.querySelectorAll("button").forEach((b, j) => b.classList.toggle("sel", j === i)); read(i); };
+      btn.onmouseenter = () => read(i);
+      chart.appendChild(btn);
+      axis.appendChild(el("span", "", bk.tick));
+    });
+    const total = vals.reduce((a, v) => a + (v || 0), 0);
+    if (chSel >= 0) read(chSel);
+    else $("chRead").textContent = total ? `Tap a bar for details. Total: ${fmtMetric(chMetric, total)}` : "Nothing logged in this period yet.";
+    const tb = $("chTable"); tb.innerHTML = "";
+    B.forEach((bk, i) => { if (!vals[i]) return; const tr = document.createElement("tr"); tr.append(el("td", "", bk.name), el("td", "", chMetric === "money" ? money(vals[i]) : vals[i].toLocaleString())); tb.appendChild(tr); });
+    if (!tb.children.length) { const tr = document.createElement("tr"); tr.appendChild(el("td", "", "No data")); tb.appendChild(tr); }
+
+    // ---- outcomes ----
+    const ob = $("perOut"); ob.innerHTML = "";
+    const O = [["na_plain", "No answer, no voicemail"], ["na_vm", "No answer, left voicemail"], ["voicemail", "Straight to voicemail"], ["cb_voicemail", "Call back, left voicemail (older)"], ["cb_answered", "Call back scheduled"], ["success", "Successful"], ["dnc", "Moved to trash"]];
+    const oMax = Math.max(0, ...O.map(([k]) => P.out[k] || 0));
+    if (!oMax) ob.appendChild(el("p", "emptyNote", "No calls logged in this period."));
+    else O.forEach(([k, label]) => {
+      const n = P.out[k] || 0;
+      if (k === "cb_voicemail" && !n) return;
+      const r = el("div", "orow");
+      const bar = el("span", "bar"), i = document.createElement("i"); i.style.width = (100 * n / oMax) + "%"; bar.appendChild(i);
+      r.append(el("span", "", label), el("b", "", n.toLocaleString()), bar); ob.appendChild(r);
+    });
+
+    // ---- ranks added ----
+    $("perRankTitle").textContent = perKind === "all" ? "Ranks in your notes" : "Ranks added";
+    const box = $("stTiers"); box.innerHTML = "";
+    const rMax = Math.max(0, ...Ranking.GROUPS.map(g => P.tiers[g] || 0));
+    if (!rMax) box.appendChild(el("p", "emptyNote", "No entries added in this period."));
+    else Ranking.GROUPS.forEach(g => {
+      const n = P.tiers[g] || 0; if (!n && g === "AGE_UNKNOWN") return;
+      const row = el("div", "trow t-" + g), chip = el("span"); setChip(chip, g, Ranking.groupLabel(g));
+      const bar = el("span", "bar"), fill = document.createElement("i"); fill.style.width = (100 * n / rMax) + "%"; bar.appendChild(fill);
+      row.append(chip, el("b", "", n.toLocaleString()), bar); box.appendChild(row);
+    });
+  }
+  document.querySelectorAll("#stSeg button").forEach(b => b.onclick = () => { stView = b.dataset.v; renderStats(); window.scrollTo(0, 0); });
+  document.querySelectorAll("#perSeg button").forEach(b => b.onclick = () => { perKind = b.dataset.p; perOff = 0; chSel = -1; renderStats(); });
+  document.querySelectorAll("#chMetric button").forEach(b => b.onclick = () => { chMetric = b.dataset.m; renderStats(); });
+  $("perPrev").onclick = () => { perOff--; chSel = -1; renderStats(); };
+  $("perNext").onclick = () => { if (perOff < 0) { perOff++; chSel = -1; renderStats(); } };
   $("goalIn").addEventListener("change", () => {
     const v = Math.min(999, Math.max(1, parseInt($("goalIn").value, 10) || 25));
     store.set("goal", String(v)); $("goalIn").value = v; refreshHUD();
@@ -1581,6 +2096,7 @@ const Avatar = (() => {
     if (!$("profSheet").hidden) { $("profSheet").hidden = true; return; }
     if (!$("winSheet").hidden) { $("winSheet").hidden = true; return; }
     if (!$("cbSheet").hidden) { $("cbSheet").hidden = true; return; }
+    if (!$("naSheet").hidden) { $("naSheet").hidden = true; return; }
     if (!$("sheet").hidden) { $("sheet").hidden = true; return; }
     if (!$("callSheet").hidden) { $("callSheet").hidden = true; return; }
     if (!views.note.hidden) { flushNote(); currentNote = null; show("notes"); }
@@ -1803,6 +2319,8 @@ const Avatar = (() => {
     }
     const meta = [e.address, e.county, e.age ? "Age " + e.age : ""].filter(Boolean).join(", ");
     if (meta) li.appendChild(el("div", "wm", meta));
+    const vmL = sc.status !== "done" && lastVm(e);
+    if (vmL) { const n = vmCount(e); li.appendChild(el("div", "vmNote", `Voicemail left ${fmtWhen(vmL.t)}` + (n > 1 ? ` (${n} total)` : ""))); }
 
     const st = el("div", "ws"), left = el("span");
     if (sc.status === "callback") {
@@ -1810,7 +2328,7 @@ const Avatar = (() => {
       left.className = sc.overdue ? "over" : due ? "due" : "";
       left.textContent = (sc.overdue ? `Overdue (-${CB_LATE_PENALTY}): ` : due ? "Due now: " : "Call back ") + fmtWhen(sc.cb);
     } else if (sc.last) {
-      left.textContent = `${OUTCOMES[sc.last.o].label}${sc.last.amt ? " " + money(sc.last.amt) : ""}, ${fmtWhen(sc.last.t)}` + (sc.calls ? `. ${sc.calls} call${sc.calls === 1 ? "" : "s"}` : "");
+      left.textContent = `${sc.last.vm ? "No answer, left voicemail" : OUTCOMES[sc.last.o].label}${sc.last.amt ? " " + money(sc.last.amt) : ""}, ${fmtWhen(sc.last.t)}` + (sc.calls ? `. ${sc.calls} call${sc.calls === 1 ? "" : "s"}` : "");
     } else left.textContent = "Not called yet";
     st.append(left, el("b", "", `${sc.pts} XP`));
     li.appendChild(st);
@@ -1828,7 +2346,7 @@ const Avatar = (() => {
     } else if (sc.status === "done") {
       btn("Undo success", null, "", () => undoOutcome(e));   // successes stay in Done for good, no trash
     } else {
-      btn("No answer", "no_answer", "", () => logOutcome(e, "no_answer"));
+      btn("No answer", "no_answer", "", () => openNoAnswer(e));
       btn("Straight to VM", "voicemail", "", () => logOutcome(e, "voicemail"));
       btn("Call back", null, "", () => openCallback(e));
       btn("Success", "success", "win", () => openSuccess(e));
@@ -2039,8 +2557,28 @@ const Avatar = (() => {
     logOutcome(e, "success", { amt });
   };
 
+  // No answer menu: log it with or without a voicemail
+  let naEntry = null;
+  const lastVm = e => { const ev = (work[e.fp] && work[e.fp].events) || []; for (let i = ev.length - 1; i >= 0; i--) if (ev[i].vm || ev[i].o === "cb_voicemail") return ev[i]; return null; };
+  const vmCount = e => ((work[e.fp] && work[e.fp].events) || []).filter(x => x.vm || x.o === "cb_voicemail").length;
+  function openNoAnswer(e) {
+    naEntry = e;
+    $("naWho").textContent = [e.name || "No name", Ranking.groupShort(e.tier)].join(", ");
+    const v = lastVm(e);
+    $("naLast").hidden = !v;
+    if (v) $("naLast").textContent = `You already left ${vmCount(e) === 1 ? "a voicemail" : vmCount(e) + " voicemails"}, the last one ${fmtWhen(v.t)}.`;
+    $("naSheet").hidden = false;
+    history.pushState({ layer: "na" }, "");
+  }
+  const closeNa = () => { if (!$("naSheet").hidden) history.back(); };
+  const logNa = vm => { const e = naEntry; closeNa(); if (e) logOutcome(e, "no_answer", vm ? { vm: true } : undefined); };
+  $("naVm").onclick = () => logNa(true);
+  $("naNoVm").onclick = () => logNa(false);
+  $("naCancel").onclick = closeNa;
+  $("naSheet").addEventListener("click", ev => { if (ev.target === $("naSheet")) closeNa(); });
+
   // Call back menu
-  let cbEntry = null, cbKind = "cb_voicemail";
+  let cbEntry = null, cbKind = "cb_answered";   // call backs are only for people you actually spoke with
   const toLocalInput = d => { const p = n => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`; };
   function setCbKind(k) { cbKind = k; document.querySelectorAll("#cbKind button").forEach(b => b.classList.toggle("on", b.dataset.k === k)); }
   function openCallback(e) {
@@ -2048,8 +2586,8 @@ const Avatar = (() => {
     $("cbWho").textContent = [e.name || "No name", Ranking.groupShort(e.tier)].join(", ");
     $("cbPtsVm").textContent = "+" + outcomePts("cb_voicemail", e.tier);
     $("cbPtsAns").textContent = "+" + outcomePts("cb_answered", e.tier);
-    $("cbRule").textContent = `Call back on time (30 min early to 2 hours late) for +${CB_ONTIME_BONUS}. Missing it costs ${CB_LATE_PENALTY}.`;
-    setCbKind("cb_voicemail");
+    $("cbRule").textContent = `You spoke with them: +${outcomePts("cb_answered", e.tier)} XP. Call back on time (30 min early to 2 hours late) for +${CB_ONTIME_BONUS}. Missing it costs ${CB_LATE_PENALTY}.`;
+    setCbKind("cb_answered");
     const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(10, 0, 0, 0);
     $("cbAt").value = toLocalInput(d);
     $("cbSheet").hidden = false;
@@ -2219,6 +2757,17 @@ const Avatar = (() => {
   });
 
   /* ---------- copy-to-note menu ---------- */
+  // "Clay County, MO" from the parsed county + the state in the address
+  function countyTitle() {
+    const c = F.county.value.trim(), st = (F.address.value.match(/,\s*([A-Z]{2})\s+\d{5}/) || [])[1];
+    return c && st ? `${c}, ${st}` : "";
+  }
+  const normT = s => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const looseT = s => normT(s).replace(/\b(county|parish|borough|co)\b/g, " ").replace(/\s+/g, " ").trim();
+  function findCountyNote(title) {
+    if (!title) return null;
+    return notes.find(n => normT(n.title) === normT(title)) || notes.find(n => looseT(n.title) === looseT(title)) || null;
+  }
   function openSheet() {
     $("sheetPreview").textContent = resultText();
     const g = Ranking.classify(F.age.value).group, p = preview(fieldValues());
@@ -2229,6 +2778,17 @@ const Avatar = (() => {
     const list = $("sheetList"); list.innerHTML = "";
     sorted().forEach(n => list.appendChild(noteButton(n, () => addTo(n))));
     $("sheetNew").value = "";
+    const ct = countyTitle(), match = findCountyNote(ct);
+    $("sgBox").hidden = !ct; $("sheetOr").hidden = !ct;
+    $("sheetTitle").textContent = ct ? `Add this to ${match ? match.title : ct}?` : "Copy to which note?";
+    if (ct) {
+      $("sgText").innerHTML = "";
+      if (match) { $("sgText").append("Matched from the address: "); $("sgText").appendChild(Object.assign(document.createElement("b"), { textContent: ct })); }
+      else { $("sgText").append("You don't have a note for "); $("sgText").appendChild(Object.assign(document.createElement("b"), { textContent: ct })); $("sgText").append(" yet."); }
+      $("sgYes").textContent = match ? `Yes, add to ${match.title}` : `Create ${ct} and add`;
+      $("sgYes").disabled = !!p.block;
+      $("sgYes").onclick = () => addTo(match || createNote(ct));
+    }
     list.querySelectorAll("button").forEach(b => b.disabled = !!p.block);
     $("sheetCreate").disabled = !!p.block; $("sheetNew").disabled = !!p.block;
     $("sheet").hidden = false;
@@ -2273,7 +2833,9 @@ const Avatar = (() => {
   async function backupNow() {
     const now = new Date(), p = n => String(n).padStart(2, "0");
     const name = `tps-notes-backup-${now.getFullYear()}-${p(now.getMonth() + 1)}-${p(now.getDate())}-${p(now.getHours())}${p(now.getMinutes())}.json`;
-    const json = JSON.stringify({ app: "TPS Notes", version: 1, created: now.toISOString(), data: allData() });
+    const art = {};
+    for (const c of customList()) { try { const b = await ArtDB.get(c.id); if (b) art[c.id] = await blobToDataUrl(b); } catch {} }
+    const json = JSON.stringify({ app: "TPS Notes", version: 1, created: now.toISOString(), data: allData(), art });
     const file = new File([json], name, { type: "application/json" });
     let done = false;
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
@@ -2307,6 +2869,7 @@ const Avatar = (() => {
       Object.entries(parsed.data).forEach(([k, v]) => { if (typeof v === "string") localStorage.setItem(k, v); });
       localStorage.setItem("bk-last", String(Date.now()));
     } catch { toast("Restore failed: phone storage is full"); return; }
+    try { await ArtDB.clear(); for (const [id, d] of Object.entries(parsed.art || {})) await ArtDB.put(id, await dataUrlToBlob(d)); } catch {}
     toast("Backup restored");
     setTimeout(() => location.reload(), 600);
   };
@@ -2325,7 +2888,7 @@ const Avatar = (() => {
     const shown = store.get("bk-nag");
     if (shown === dayKey(Date.now())) return;
     store.set("bk-nag", dayKey(Date.now()));
-    setTimeout(() => toast(last ? `No backup in ${daysAgo(last)} days. Back up in Stats.` : "You haven't backed up yet. Tap Stats, then Back up now."), 1500);
+    setTimeout(() => toast(last ? `No backup in ${daysAgo(last)} days. Back up in Stats > Settings.` : "You haven't backed up yet. Go to Stats > Settings > Back up now."), 1500);
   }
 
   /* ---------- cloud sync (Supabase) ---------- */
@@ -2370,14 +2933,39 @@ const Avatar = (() => {
 
   function setSyncState(s) { syncState = s; renderSync(); }
 
+  // Supabase sends at most 1000 rows per request, so read the table page by page
+  async function getAllRows(path) {
+    const out = [];
+    for (let off = 0; ; off += 1000) {
+      const r = await authed(path + "&order=key.asc&limit=1000&offset=" + off);
+      if (!r.ok) return { ok: false, status: r.status, rows: out };
+      const page = await r.json(); out.push(...page);
+      if (page.length < 1000) return { ok: true, rows: out };
+    }
+  }
+  const lsPut = (k, v) => { try { localStorage.setItem(k, v); return true; } catch { return false; } };
+
+  // Reload to show data pulled from the cloud, at most once a minute, and come back to the same tab
+  function syncReload() {
+    let last = 0; try { last = parseInt(sessionStorage.getItem("sync-reloaded") || "0", 10); } catch {}
+    if (Date.now() - last < 60e3) { toast("Synced. Close and reopen the app to see the newest data."); return; }
+    try {
+      sessionStorage.setItem("sync-reloaded", String(Date.now()));
+      const v = Object.keys(views).find(k => !views[k].hidden);
+      sessionStorage.setItem("sync-view", v === "note" ? "notes" : v || "parser");
+    } catch {}
+    toast("Synced from the cloud"); setTimeout(() => location.reload(), 700);
+  }
+
   async function syncNow(firstTime) {
     if (!syncAuth || !syncCfg || syncBusy) return;
     if (!navigator.onLine) { setSyncState("Offline. Changes will sync when you're back online."); return; }
     syncBusy = true; setSyncState("Syncing...");
     try {
-      const r = await authed("/rest/v1/tps_kv?select=key,value,updated_at");
+      const r = await getAllRows("/rest/v1/tps_kv?select=key,value,updated_at&key=not.like." + encodeURIComponent("art:*"));
       if (!r.ok) throw new Error(r.status === 404 ? "Table tps_kv not found. Run the setup SQL." : "Server error " + r.status);
-      const rows = await r.json();
+      const rows = r.rows;
+      let full = false;
       const remote = new Map(rows.map(x => [x.key, x]));
 
       // First sign-in on a phone that already has notes, while the cloud also has notes: ask which one wins
@@ -2404,11 +2992,11 @@ const Avatar = (() => {
         if (!syncable(row.key)) continue;
         const localT = syncMeta[row.key] || 0;
         if (row.updated_at > localT) {
-          try { localStorage.setItem(row.key, row.value); } catch {}
+          if (!lsPut(row.key, row.value)) { full = true; continue; }     // phone storage full: try again next time, don't pretend it worked
           syncMeta[row.key] = row.updated_at; syncDirty.delete(row.key); pulled = true;
         }
       }
-      if (profs) { try { localStorage.setItem(PROF_KEY, JSON.stringify(profs)); } catch {} }
+      if (profs && !lsPut(PROF_KEY, JSON.stringify(profs))) { full = true; syncProf = jget("sync-prof", {}); }
 
       // --- push local changes ---
       const up = [];
@@ -2431,15 +3019,46 @@ const Avatar = (() => {
         batch.forEach(x => { if (x.key.startsWith("prof:")) syncProf[x.key.slice(5)] = curProfs[x.key.slice(5)].h; else { syncMeta[x.key] = x.updated_at; syncDirty.delete(x.key); } });
       }
       syncDirty.delete(PROF_KEY);                          // profiles were sent person by person above
+      if (await syncArt()) pulled = true;
       jset("sync-meta", syncMeta); jset("sync-dirty", [...syncDirty]); jset("sync-prof", syncProf);
       localStorage.setItem("sync-last", String(Date.now()));
       syncBusy = false;
       setSyncState("");
-      if (pulled) { toast("Synced from the cloud"); setTimeout(() => location.reload(), 700); }
+      if (full) setSyncState("Phone storage is full, so some cloud data couldn't be saved on this phone.");
+      if (pulled) syncReload();
     } catch (err) {
       syncBusy = false;
       setSyncState(/Failed to fetch|NetworkError|Load failed/i.test(err.message) ? "Can't reach the cloud right now. Will retry." : "Sync problem: " + err.message);
     }
+  }
+
+  // Your art: list what's in the cloud, download only what this phone is missing, upload only what the cloud is missing
+  let artSyncT;
+  const syncArtSoon = () => { clearTimeout(artSyncT); if (syncAuth) artSyncT = setTimeout(() => syncNow(), 1500); };
+  async function syncArt() {
+    const meta = customList(), want = new Set(meta.map(c => c.id));
+    const r = await getAllRows("/rest/v1/tps_kv?select=key,updated_at&key=like." + encodeURIComponent("art:*"));
+    if (!r.ok) return false;
+    const remote = new Set(r.rows.map(x => x.key.slice(4)));
+    let local = new Set(); try { local = new Set(await ArtDB.keys()); } catch {}
+    let got = false;
+    const need = [...want].filter(id => !local.has(id) && remote.has(id));
+    for (let i = 0; i < need.length; i += 4) {
+      const q = need.slice(i, i + 4).map(id => `"art:${id}"`).join(",");
+      const d = await authed("/rest/v1/tps_kv?select=key,value&key=in." + encodeURIComponent("(" + q + ")"));
+      if (!d.ok) continue;
+      for (const row of await d.json()) { try { await ArtDB.put(row.key.slice(4), await dataUrlToBlob(row.value)); got = true; } catch {} }
+    }
+    for (const c of meta) {
+      if (!local.has(c.id) || remote.has(c.id)) continue;
+      const b = await ArtDB.get(c.id); if (!b) continue;
+      const w = await authed("/rest/v1/tps_kv", { method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
+        body: JSON.stringify([{ user_id: syncAuth.id, key: "art:" + c.id, value: await blobToDataUrl(b), updated_at: c.t || Date.now() }]) });
+      if (!w.ok) throw new Error("Art upload failed (" + w.status + ")");
+    }
+    for (const id of remote) if (!want.has(id)) await authed("/rest/v1/tps_kv?key=eq." + encodeURIComponent("art:" + id), { method: "DELETE" });
+    if (got) await loadArt();
+    return false;     // art loads in place, no reload needed
   }
 
   function renderSync() {
@@ -2479,15 +3098,80 @@ const Avatar = (() => {
   window.addEventListener("online", () => syncNow());
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") syncNow(); });
 
+  /* ---------- Your art: images live in the phone's file database (too big for normal storage) ---------- */
+  const ArtDB = (() => {
+    let dbp = null;
+    const open = () => dbp || (dbp = new Promise((res, rej) => {
+      const r = indexedDB.open("tps-art", 1);
+      r.onupgradeneeded = () => r.result.createObjectStore("art");
+      r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+    }));
+    const run = (mode, fn) => open().then(db => new Promise((res, rej) => {
+      const tx = db.transaction("art", mode), req = fn(tx.objectStore("art"));
+      tx.oncomplete = () => res(req ? req.result : undefined); tx.onerror = () => rej(tx.error); tx.onabort = () => rej(tx.error);
+    }));
+    return { put: (k, v) => run("readwrite", s => s.put(v, k)), get: k => run("readonly", s => s.get(k)), del: k => run("readwrite", s => s.delete(k)),
+             keys: () => run("readonly", s => s.getAllKeys()), clear: () => run("readwrite", s => s.clear()) };
+  })();
+  const CUSTOM_KEY = "tps-custom-v1";
+  const customList = () => { try { return JSON.parse(localStorage.getItem(CUSTOM_KEY) || "[]"); } catch { return []; } };
+  const saveCustom = list => store.set(CUSTOM_KEY, JSON.stringify(list));
+  const artUrls = {};
+  const blobToDataUrl = b => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(b); });
+  const dataUrlToBlob = async d => (await fetch(d)).blob();
+  // Turn any image into a 32x32 pixel grid (same size as the built-in art).
+  // Each grid cell takes the color that covers most of it; mostly-empty cells stay see-through.
+  async function to32(blob) {
+    const bm = await createImageBitmap(blob), W = bm.width, H = bm.height;
+    const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    const g = cv.getContext("2d", { willReadFrequently: true }); g.imageSmoothingEnabled = false; g.drawImage(bm, 0, 0);
+    const src = g.getImageData(0, 0, W, H).data;
+    const out = new ImageData(32, 32), d = out.data;
+    if (W === 32 && H === 32) d.set(src);
+    else for (let cy = 0; cy < 32; cy++) for (let cx = 0; cx < 32; cx++) {
+      const x0 = Math.floor(cx * W / 32), x1 = Math.max(x0 + 1, Math.floor((cx + 1) * W / 32));
+      const y0 = Math.floor(cy * H / 32), y1 = Math.max(y0 + 1, Math.floor((cy + 1) * H / 32));
+      const step = Math.max(1, Math.floor((x1 - x0) / 12)), counts = new Map(); let total = 0, opaque = 0;
+      for (let y = y0; y < y1; y += step) for (let x = x0; x < x1; x += step) {
+        const i = (y * W + x) * 4; total++;
+        if (src[i + 3] < 128) continue;
+        opaque++; const k = (src[i] << 16) | (src[i + 1] << 8) | src[i + 2]; counts.set(k, (counts.get(k) || 0) + 1);
+      }
+      const o = (cy * 32 + cx) * 4;
+      if (opaque / total < 0.3) continue;
+      let best = 0, bn = -1; counts.forEach((n, k) => { if (n > bn) { bn = n; best = k; } });
+      d[o] = best >> 16 & 255; d[o + 1] = best >> 8 & 255; d[o + 2] = best & 255; d[o + 3] = 255;
+    }
+    return out;
+  }
+  const imgDataToBlob = id => { const c = document.createElement("canvas"); c.width = id.width; c.height = id.height; c.getContext("2d").putImageData(id, 0, 0); return new Promise(r => c.toBlob(r, "image/png")); };
+
+  async function loadArt() {
+    const list = customList();
+    let changed = false;
+    for (const c of list) {
+      if (artUrls[c.id]) continue;
+      try {
+        let b = await ArtDB.get(c.id); if (!b) continue;
+        const bm = await createImageBitmap(b);
+        if (bm.width !== 32 || bm.height !== 32) { b = await imgDataToBlob(await to32(b)); await ArtDB.put(c.id, b); c.w = c.h = 32; changed = true; }   // older full-size imports: shrink to 32x32
+        artUrls[c.id] = URL.createObjectURL(b);
+      } catch {}
+    }
+    if (changed) saveCustom(list);
+    Avatar.setCustom(list, artUrls);
+    if (typeof hudAvatar === "function") { hudAvatar(); if (!views.me.hidden) renderMe(); }
+  }
+
   /* ---------- Me tab: Bread shop, avatars ---------- */
   const avState = { tab: "duck", preview: null };
   const breadBalance = () => stats().bread;
   const equipView = (withPreview) => {
     const eq = { ...Avatar.DEFAULTS, ...bread.equip };
-    if (withPreview && avState.preview) { const it = Avatar.BY_ID[avState.preview]; eq[it.av + "." + it.slot] = it.id; }
+    if (withPreview && avState.preview) { const it = Avatar.BY_ID[avState.preview]; if (it) eq[it.av + "." + it.slot] = it.id; }
     return eq;
   };
-  const owns = id => !!(bread.owned[id] || Avatar.BY_ID[id].price === 0);
+  const owns = id => { const it = Avatar.BY_ID[id]; return !!it && !!(bread.owned[id] || it.price === 0); };
   function applyAccent() {
     const it = Avatar.BY_ID[bread.equip["extra.accent"]];
     if (it && it.color && it.id !== "x-amber") document.documentElement.style.setProperty("--amber", it.color);
@@ -2499,11 +3183,12 @@ const Avatar = (() => {
 
   function renderMe() {
     const s = stats();
+    renderWorkshop();
     $("brBal").textContent = "🍞 " + s.bread.toLocaleString();
     $("brSub").textContent = `Earned ${s.breadEarned.toLocaleString()}, spent ${s.breadSpent.toLocaleString()}` + (bread.freezes ? `. Streak Freezes: ${bread.freezes}` : "");
     const pt = $("brEarn"); pt.innerHTML = "";
     [["Each entry added", "+" + BREAD.entry], ["Each call logged", "+" + BREAD.call], ["Each success", `+${BREAD.success} x amount multiplier`],
-     ["Each day you hit your goal", "+" + BREAD.goalDay], ["Each achievement", "+" + BREAD.achievement]].forEach(([a, b]) => {
+     ["Each day you hit your goal", "+" + BREAD.goalDay], ["Each achievement", "+25 to +250 by tier"]].forEach(([a, b]) => {
       pt.appendChild(el("span", "", a)); pt.appendChild(el("b", "", b));
     });
     document.querySelectorAll("#avSeg button").forEach(b => b.classList.toggle("on", b.dataset.a === avState.tab));
@@ -2573,6 +3258,188 @@ const Avatar = (() => {
       });
       sec.appendChild(grid); shop.appendChild(sec);
     });
+  }
+
+  /* ---------- Workshop: import your own pixel art ---------- */
+  const WS_TARGETS = {
+    duck:  { base: "Whole duck, all colors (no background)",
+             layers: [["duck_bg", "Background"], ["duck_wings", "Wings"], ["duck_body", "Body"], ["duck_head", "Head"], ["duck_face", "Face (eyes, bill, cheeks)"], ["duck_shine", "Golden Duck sparkles"]],
+             slots: { color: "Whole duck for one color", hat: "Hat", eyes: "Eyewear", neck: "Neckwear" }, newSlots: ["hat", "eyes", "neck"] },
+    agent: { base: "Whole agent (everything but the outfit)",
+             layers: [["agent_bg", "Background"], ["ag_neck", "Neck"], ["ag_head", "Head and ears"], ["ag_face", "Face (eyes, nose, mouth)"], ["ag_brows", "Eyebrows"],
+                      ["hair_short", "Hair: Short"], ["hair_hightop", "Hair: High Top"], ["hair_long", "Hair: Long (front)"], ["hair_longback", "Hair: Long (back)"],
+                      ["hair_curly", "Hair: Curly"], ["hair_bun", "Hair: Bun"], ["hair_buzz", "Hair: Buzz"], ["hair_bald", "Hair: Bald (head shine)"]],
+             slots: { outfit: "Outfit", head: "Headgear", eyes: "Eyewear", neck: "Neckwear" }, newSlots: ["outfit", "head", "eyes", "neck"] },
+    hq:    { base: null, layers: [], slots: { stage: "Whole HQ scene", plant: "Decor", trophy: "Decor", neon: "Decor" }, newSlots: ["decor"] },
+  };
+  const layerLabel = (av, name) => ((WS_TARGETS[av] && WS_TARGETS[av].layers.find(l => l[0] === name)) || [name, name])[1];
+  const NEW_SLOT_NAME = { hat: "hat", eyes: "eyewear", neck: "neckwear", outfit: "outfit", head: "headgear", decor: "decor piece" };
+  let wsPending = null;   // { blob, url, w, h }
+  const wsAv = () => avState.tab === "extra" ? (bread.main || "duck") : avState.tab;
+  function wsTargetValue() { return $("wsWhat").value; }       // "replace:<id>", "new:<slot>", "base:<av>"
+  function wsEntry(id) {
+    const v = wsTargetValue(), [kind, x] = v.split(":"), av = wsAv();
+    if (kind === "replace") { const it = Avatar.BY_ID[x]; return { id, kind, target: x, av, slot: it.slot, name: it.name }; }
+    if (kind === "base") return { id, kind, av, name: WS_TARGETS[av].base };
+    if (kind === "layer") return { id, kind, target: x, av, name: layerLabel(av, x) };
+    return { id, kind: "new", av, slot: x, name: $("wsName").value.trim() || "My " + NEW_SLOT_NAME[x], price: Math.max(0, parseInt($("wsPrice").value, 10) || 0) };
+  }
+  function renderWorkshop() {
+    const av = wsAv(), T = WS_TARGETS[av];
+    $("ws").hidden = !T;
+    if (!T) return;
+    $("wsIntro").textContent = `Draw on a 32×32 canvas in Pixel Studio, export a PNG, and import it here. "Download template" saves your current ${av === "hq" ? "HQ" : av} as a 32×32 picture to draw over.`;
+    // list of your art
+    const box = $("wsList"); box.innerHTML = "";
+    customList().filter(c => c.av === av).forEach(c => {
+      const row = el("div", "wsItem"), img = document.createElement("img");
+      if (artUrls[c.id]) img.src = artUrls[c.id]; img.alt = "";
+      const info = el("div"); info.append(el("b", "", c.kind === "new" ? c.name : c.kind === "base" ? c.name : c.kind === "layer" ? "Base: " + c.name : "Replaces " + c.name));
+      info.append(el("span", "", (c.kind === "new" ? `New ${NEW_SLOT_NAME[c.slot]}, ${c.price ? "🍞 " + c.price.toLocaleString() : "free"}` : "Your drawing") + (c.w ? `, ${c.w}×${c.h}` : "") + (artUrls[c.id] ? "" : ", downloading...")));
+      const del = el("button", "", "Delete"); del.type = "button"; del.onclick = () => wsDelete(c);
+      row.append(img, info, del); box.appendChild(row);
+    });
+  }
+  function wsFillTargets() {
+    const av = wsAv(), T = WS_TARGETS[av], sel = $("wsWhat"); sel.innerHTML = "";
+    const group = label => { const g = document.createElement("optgroup"); g.label = label; sel.appendChild(g); return g; };
+    const opt = (g, v, text) => { const o = document.createElement("option"); o.value = v; o.textContent = text; g.appendChild(o); };
+    const gNew = group("Add a new item to the shop");
+    T.newSlots.forEach(sl => opt(gNew, "new:" + sl, "New " + NEW_SLOT_NAME[sl]));
+    if (T.base || T.layers.length) {
+      const gB = group(av === "duck" ? "Base duck" : "Base agent");
+      if (T.base) opt(gB, "base:" + av, T.base);
+      T.layers.forEach(([name, label]) => opt(gB, "layer:" + name, label));
+    }
+    const bySlot = {};
+    Avatar.ITEMS.filter(i => i.av === av && T.slots[i.slot] && !i.custom).forEach(i => (bySlot[T.slots[i.slot]] = bySlot[T.slots[i.slot]] || []).push(i));
+    Object.entries(bySlot).forEach(([label, items]) => { const g = group(label === "Decor" ? "Decor" : label + (items.length > 1 && /^(Hat|Outfit)$/.test(label) ? "s" : "")); items.forEach(i => opt(g, "replace:" + i.id, i.name)); });
+    sel.value = "new:" + T.newSlots[0];
+  }
+  // Two drawings for the same spot: the newer one replaces the older
+  const wsSameTarget = (c, e) => (e.kind === "replace" || e.kind === "layer") ? (c.kind === e.kind && c.target === e.target) : e.kind === "base" ? (c.kind === "base" && c.av === e.av) : false;
+  const artUrlsHasColor = id => customList().some(c => c.kind === "replace" && c.target === id);
+  function wsPreview() {
+    if (!wsPending) return;
+    const av = wsAv(), tmpId = "c-preview", e = wsEntry(tmpId);
+    $("wsNewFields").hidden = e.kind !== "new";
+    const list = customList().filter(c => !wsSameTarget(c, e));
+    Avatar.setCustom([...list, e], { ...artUrls, [tmpId]: wsPending.url });
+    const eq = equipView(false), look = { ...myLook(), photo: null };
+    if (e.kind === "replace") eq[e.av + "." + e.slot] = e.target;
+    if (e.kind === "new") eq[e.av + "." + e.slot] = tmpId;
+    if (e.kind === "layer" && /^hair_/.test(e.target)) look.hair = e.target === "hair_longback" ? "long" : e.target.slice(5);
+    if (e.kind === "layer" && e.target === "duck_shine") eq["duck.color"] = "d-golden";
+    if (e.kind === "layer" && av === "duck" && artUrlsHasColor(eq["duck.color"])) eq["duck.color"] = "d-classic";
+    const svg = Avatar.render(av, eq, look, 'role="img" aria-label="Preview with your art"');
+    Avatar.setCustom(customList(), artUrls);
+    $("wsPrev").innerHTML = "";
+    const f1 = document.createElement("figure"), im = document.createElement("img");
+    im.className = "art"; im.src = wsPending.url; im.alt = "Your drawing"; f1.append(im, el("figcaption", "", "Your drawing"));
+    const f2 = document.createElement("figure"); f2.innerHTML = svg; f2.appendChild(el("figcaption", "", "In the game"));
+    $("wsPrev").append(f1, f2);
+  }
+
+  // Background removal: flood-fill the color touching the edges, so the same color inside the drawing is kept
+  async function wsProcess() {
+    const p = wsPending; if (!p) return;
+    const id = new ImageData(new Uint8ClampedArray(p.grid.data), 32, 32);
+    if ($("wsBg").checked) {     // flood-fill the color touching the edges, so the same color inside the drawing is kept
+      const d = id.data, c0 = [d[0], d[1], d[2]], tol = 24;
+      const same = i => d[i + 3] > 0 && Math.abs(d[i] - c0[0]) + Math.abs(d[i + 1] - c0[1]) + Math.abs(d[i + 2] - c0[2]) <= tol;
+      const seen = new Uint8Array(1024), stack = [];
+      for (let i = 0; i < 32; i++) stack.push(i, 992 + i, i * 32, i * 32 + 31);
+      while (stack.length) {
+        const k = stack.pop(); if (seen[k]) continue; seen[k] = 1;
+        if (!same(k * 4)) continue;
+        d[k * 4 + 3] = 0;
+        const x = k % 32;
+        if (x > 0) stack.push(k - 1); if (x < 31) stack.push(k + 1); if (k >= 32) stack.push(k - 32); if (k < 992) stack.push(k + 32);
+      }
+    }
+    p.blob = await imgDataToBlob(id);
+    if (p.url) URL.revokeObjectURL(p.url);
+    p.url = URL.createObjectURL(p.blob);
+    wsPreview();
+  }
+  $("wsImport").onclick = () => { $("wsFile").value = ""; $("wsFile").click(); };
+  $("wsFile").onchange = async () => {
+    const f = $("wsFile").files[0]; $("wsFile").value = ""; if (!f) return;
+    let bm, grid; try { bm = await createImageBitmap(f); grid = await to32(f); } catch { toast("Couldn't open that image"); return; }
+    const a = grid.data, opaque = [0, 31, 992, 1023].every(k => a[k * 4 + 3] > 250);
+    if (wsPending && wsPending.url) URL.revokeObjectURL(wsPending.url);
+    wsPending = { grid, blob: null, url: null, w: 32, h: 32 };
+    const is32 = bm.width === 32 && bm.height === 32;
+    $("wsInfo").textContent = (is32 ? "32×32, the standard size." : `${bm.width}×${bm.height}, shrunk to 32×32.` + (bm.width !== bm.height ? " It isn't square, so it was stretched to fit." : "")) +
+      (opaque ? " The background isn't see-through, so background removal is on." : " Background is already see-through.");
+    $("wsBg").checked = opaque;
+    wsFillTargets(); $("wsEdit").hidden = false; $("wsName").value = ""; $("wsPrice").value = "0";
+    await wsProcess();
+    $("wsEdit").scrollIntoView({ block: "start", behavior: "smooth" });
+  };
+  $("wsWhat").onchange = wsPreview;
+  $("wsBg").onchange = wsProcess;
+  const wsClose = () => {
+    if (wsPending && wsPending.url) URL.revokeObjectURL(wsPending.url);
+    wsPending = null; $("wsEdit").hidden = true; $("wsPrev").innerHTML = "";
+  };
+  $("wsCancel").onclick = wsClose;
+  $("wsSave").onclick = async () => {
+    if (!wsPending) return;
+    const id = "c-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    const e = { ...wsEntry(id), t: Date.now(), w: wsPending.w, h: wsPending.h };
+    try { await ArtDB.put(id, wsPending.blob); }
+    catch { toast("Couldn't save the image. Phone storage may be full."); return; }
+    let list = customList();
+    const old = list.filter(c => wsSameTarget(c, e));
+    for (const c of old) await wsRemoveImage(c.id);
+    list = list.filter(c => !old.includes(c)); list.push(e); saveCustom(list);
+    artUrls[id] = URL.createObjectURL(wsPending.blob);
+    wsClose(); Avatar.setCustom(customList(), artUrls);
+    if (e.kind === "new" && e.price === 0) { bread.equip[e.av + "." + e.slot] = id; saveBread(); }
+    hudAvatar(); renderMe(); syncArtSoon();
+    toast(e.kind === "new" ? `${e.name} added to the shop` : "Your drawing is in");
+  };
+  async function wsRemoveImage(id) {
+    try { await ArtDB.del(id); } catch {}
+    if (artUrls[id]) { URL.revokeObjectURL(artUrls[id]); delete artUrls[id]; }
+  }
+  async function wsDelete(c) {
+    if (!confirm(c.kind === "new" ? `Delete "${c.name}"? It's removed from the shop, and any Bread you spent on it is refunded.` : `Delete your drawing for ${c.name}? The built-in art comes back.`)) return;
+    saveCustom(customList().filter(x => x.id !== c.id));
+    await wsRemoveImage(c.id);
+    if (c.kind === "new") {
+      Object.keys(bread.equip).forEach(k => { if (bread.equip[k] === c.id) delete bread.equip[k]; });
+      delete bread.owned[c.id]; bread.spent = (bread.spent || []).filter(x => x.id !== c.id); saveBread();
+    }
+    Avatar.setCustom(customList(), artUrls); hudAvatar(); refreshHUD(); renderMe(); syncArtSoon();
+    toast("Deleted");
+  }
+
+  // Template: your current character (no accessories) as a full-size PNG to draw over
+  $("wsTpl").onclick = async () => {
+    const av = wsAv(), S = 32, eq = { ...Avatar.DEFAULTS };
+    if (av === "duck") eq["duck.color"] = bread.equip["duck.color"] || "d-classic";
+    if (av === "agent") eq["agent.outfit"] = bread.equip["agent.outfit"] || "a-tee";
+    if (av === "hq") eq["hq.stage"] = bread.equip["hq.stage"] || "h-table";
+    const cv = document.createElement("canvas"); cv.width = cv.height = S;
+    const g = cv.getContext("2d"); g.imageSmoothingEnabled = false;
+    const svg = Avatar.render(av, eq, { ...myLook(), photo: null }, `width="${S}" height="${S}"`);
+    const custom = (svg.match(/<image href="([^"]+)"/g) || []).map(m => m.slice(13, -1));
+    if (custom.length) {     // your own drawings: draw them directly (images inside an SVG can't be exported)
+      const plain = svg.replace(/<image [^>]*\/>/g, "");
+      await drawSvg(g, plain, S);
+      for (const u of custom) { const b = await (await fetch(u)).blob(); g.drawImage(await createImageBitmap(b), 0, 0, S, S); }
+    } else await drawSvg(g, svg, S);
+    const blob = await new Promise(r => cv.toBlob(r, "image/png"));
+    const name = `tps-template-${av}-32x32.png`, file = new File([blob], name, { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: "TPS Notes template" }); return; } catch (err) { if (err && err.name === "AbortError") return; } }
+    const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast("Template saved to Downloads");
+  };
+  function drawSvg(g, svg, S) {
+    return new Promise(res => { const im = new Image(); im.onload = () => { g.drawImage(im, 0, 0, S, S); res(); }; im.onerror = res; im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); });
   }
 
   function itemTap(it, st) {
@@ -2646,9 +3513,11 @@ const Avatar = (() => {
 
   /* ---------- game init ---------- */
   protectStorage(); renderBackup(); renderSync(); syncNow();
+  try { const v = sessionStorage.getItem("sync-view"); sessionStorage.removeItem("sync-view"); if (v && views[v] && v !== "parser") show(v); } catch {}
+  { const fresh = checkAchievements(stats()); if (fresh.length) { refreshHUD(); setTimeout(() => toast(fresh.length === 1 ? `★ Achievement: ${fresh[0].n}  +${achReward(fresh[0].id)} Bread` : `★ ${fresh.length} achievements unlocked! +${fresh.reduce((x, a) => x + achReward(a.id), 0)} Bread`), 900); } }
   if (!syncAuth) backupReminder();      // cloud sync makes manual backups optional
   if (!Ranking.selfTest().ok) console.warn("Ranking self-test failed", Ranking.selfTest());
-  applyAccent(); useFreezes();
+  applyAccent(); useFreezes(); loadArt();
   refreshHUD();
 
   /* ---------- offline ---------- */
